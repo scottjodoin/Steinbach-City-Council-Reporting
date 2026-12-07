@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5f8b'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
+<title>Open resolutions tracker | Steinbach City Council Reporting</title>
+<meta name="description" content="Which Steinbach council decisions are still waiting on a next step: by-laws between readings, reports council asked staff for, and decisions that need a by-law. From the City&#x27;s minutes since November 2022.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Open resolutions tracker | Steinbach City Council Reporting">
+<meta property="og:description" content="Council decisions that are waiting on a next step, and whether that step shows up in the public record.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  main { max-width: 980px; }
+  header.page { padding-bottom: 16px; margin-bottom: 20px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+  .tabs button, .types button { font: inherit; cursor: pointer; color: var(--text); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+  .tabs button { padding: 8px 14px; font-weight: 600; }
+  .tabs button b { display: inline-block; min-width: 22px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; text-align: center; }
+  .types { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; align-items: center; font-size: 14px; color: var(--muted); }
+  .types button { padding: 3px 10px; border-radius: 999px; font-size: 14px; }
+  .tabs button[aria-pressed="true"], .types button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+  .note { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .queue { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); margin: 0 0 12px; overflow: hidden; }
+  .tk-head, .tk > summary { display: grid; grid-template-columns: 78px minmax(0, 1fr) 104px 108px 92px 158px; gap: 10px; align-items: center; padding: 9px 12px; }
+  .tk-head { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); }
+  .tk { border-bottom: 1px solid var(--rule); scroll-margin-top: 12px; }
+  .tk:last-child { border-bottom: 0; }
+  .tk > summary { cursor: pointer; list-style: none; font-size: 15px; }
+  .tk > summary::-webkit-details-marker { display: none; }
+  .tk > summary:hover, .tk[open] > summary { background: var(--accent-soft); }
+  .tk-key { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; color: var(--accent); white-space: nowrap; }
+  .tk-key::before { content: "\25B8"; display: inline-block; width: 12px; color: var(--muted); }
+  .tk[open] .tk-key::before { content: "\25BE"; }
+  .tk-title { font-weight: 600; }
+  .tk-type, .tk-date, .tk-age { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .tk-age { color: var(--text); }
+  .tk-body { margin: 0; padding: 4px 12px 14px 100px; font-size: 15px; }
+  .tk-body .f { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
+  .tk-body dt { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .tk-body dd { margin: 0; }
+  .src { font-size: 14px; color: var(--muted); }
+  .src::before { content: "("; }
+  .src::after { content: ")"; }
+  .empty { padding: 14px 12px; margin: 0; color: var(--muted); }
+  details.fold { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); margin: 0 0 12px; }
+  details.fold > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; color: var(--accent); }
+  details.fold > div { padding: 0 16px 6px; }
+  @media (max-width: 720px) {
+    .tk-head { display: none; }
+    .tk > summary { grid-template-columns: auto auto auto minmax(0, 1fr); gap: 2px 10px; padding: 10px 12px; }
+    .tk-title { grid-column: 1 / -1; grid-row: 1; }
+    .tk-status { grid-column: 1 / -1; grid-row: 2; }
+    .tk-key, .tk-type, .tk-age { grid-row: 3; font-size: 13px; }
+    .tk-date { display: none; }
+    .tk-body { padding: 2px 12px 12px; }
+    .tk-body .f { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b272c1e67f3f40dbb732c9b8f829218d"}'></script>
+</head>
+<body>
+<main>
+
+<p class="sitebar"><a href="../">&larr; Steinbach City Council Reporting</a></p>
+
+<header class="page">
+  <p class="eyebrow">Follow-up</p>
+  <h1>Open resolutions tracker</h1>
+  <p class="lede">Council decisions that need a next step, and whether that step shows up in the public record. Click any row for the details and the link to the minutes.</p>
+  <p class="meta">Checked against the City's minutes from Nov 1, 2022 to Oct 20, 2026, plus the agendas and videos of the Nov 17, 2026 and Dec 1, 2026 meetings. Times are counted to Dec 7, 2026.</p>
+</header>
+
+<div class="tabs" id="tabs" hidden>
+  <button type="button" data-s="active" aria-pressed="true">Active <b>14</b></button>
+  <button type="button" data-s="open" aria-pressed="false">No follow-up found <b>8</b></button>
+  <button type="button" data-s="progress" aria-pressed="false">In progress <b>6</b></button>
+  <button type="button" data-s="closed" aria-pressed="false">Closed <b>77</b></button>
+</div>
+<div class="types" id="types" hidden>
+  <span>Show:</span>
+  <button type="button" data-t="all" aria-pressed="true">Everything</button>
+  <button type="button" data-t="report" aria-pressed="false">Reports council asked for</button>
+  <button type="button" data-t="session" aria-pressed="false">Sent to a study session</button>
+  <button type="button" data-t="bylaw" aria-pressed="false">By-laws</button>
+  <button type="button" data-t="bylaw_needed" aria-pressed="false">Decisions that need a by-law</button>
+</div>
+<p class="note"><strong>&ldquo;No follow-up found&rdquo; means we could not find the next step in the public record.</strong> It does not mean nothing was done: work finished by staff without a report to council, or settled at a study session, would not appear.</p>
+
+<div class="queue" id="queue">
+  <div class="tk-head"><span>Key</span><span>What</span><span>Type</span><span>Started</span><span>Time</span><span>Status</span></div>
+<details class="tk" id="SES-01" data-s="open" data-t="session">
+  <summary><span class="tk-key">SES-01</span><span class="tk-title">Grant request from the Steinbach Minor Hockey Board</span><span class="tk-type">Study session</span><span class="tk-date">Oct 3, 2023</span><span class="tk-age">3.2 years</span><span class="tk-status"><span class="pill gap">No follow-up found</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council agreed to consider the request at its November 2023 study session. <span class="src"><a href="https://web.archive.org/web/20240126005529/https://www.steinbach.ca/site/assets/files/1247/october_3-_2023.pdf#page=2">Oct 3, 2023 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Since then</dt><dd>Nothing further in the minutes, agendas or meeting videos we checked.</dd></div>
+    <div class="f"><dt>Open for</dt><dd>3.2 years</dd></div>
+  </dl>
+</details>
+<details class="tk" id="SES-02" data-s="open" data-t="session">
+  <summary><span class="tk-key">SES-02</span><span class="tk-title">Operating grant request ($40,000) from Southeast Cancer Support Services</span><span class="tk-type">Study session</span><span class="tk-date">June 18, 2024</span><span class="tk-age">2.5 years</span><span class="tk-status"><span class="pill gap">No follow-up found</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>After the group&#x27;s presentation, the mayor said the request would be added to a future agenda. <span class="src"><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/6-18-2024_-_minutes.pdf#page=3">June 18, 2024 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Since then</dt><dd>Nothing further in the minutes, agendas or meeting videos we checked.</dd></div>
+    <div class="f"><dt>Open for</dt><dd>2.5 years</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-06" data-s="open" data-t="report">
+  <summary><span class="tk-key">REP-06</span><span class="tk-title">How other cities deal with homelessness and encampments</span><span class="tk-type">Report</span><span class="tk-date">Sept 17, 2024</span><span class="tk-age">2.2 years</span><span class="tk-status"><span class="pill gap">No follow-up found</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council asked staff to look into how other municipalities deal with homelessness and encampments, and to report back. <span class="src"><a href="https://web.archive.org/web/20250511201603/https://www.steinbach.ca/site/assets/files/1247/9-17-2024_-_minutes.pdf#page=3">Sept 17, 2024 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Since then</dt><dd>Nothing further in the minutes, agendas or meeting videos we checked.</dd></div>
+    <div class="f"><dt>Open for</dt><dd>2.2 years</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-13" data-s="open" data-t="report">
+  <summary><span class="tk-key">REP-13</span><span class="tk-title">Traffic safety at Parkhill School</span><span class="tk-type">Report</span><span class="tk-date">Apr 7, 2026</span><span class="tk-age">8 months</span><span class="tk-status"><span class="pill gap">No follow-up found</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council referred the school&#x27;s request to staff and asked for a report at a future meeting. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2026-04-07-1930-Regular-Meeting-of-Council/94c51047-8b47-46b3-bcf0-b4ce011333d9#page=5">Apr 7, 2026 minutes, page 5</a></span></dd></div>
+    <div class="f"><dt>Since then</dt><dd>Nothing further in the minutes, agendas or meeting videos we checked.</dd></div>
+    <div class="f"><dt>Open for</dt><dd>8 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-14" data-s="open" data-t="report">
+  <summary><span class="tk-key">REP-14</span><span class="tk-title">A joint approach with nearby municipalities on silica sand extraction</span><span class="tk-type">Report</span><span class="tk-date">May 5, 2026</span><span class="tk-age">7 months</span><span class="tk-status"><span class="pill gap">No follow-up found</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council asked staff to contact the municipalities from the earlier joint action committee and report back with a recommendation. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2026-05-05-1930-Regular-Meeting-of-Council/dfa026fa-837c-4761-aea6-b4ce011056a2#page=1">May 5, 2026 minutes, page 1</a></span></dd></div>
+    <div class="f"><dt>Since then</dt><dd>Nothing further in the minutes, agendas or meeting videos we checked.</dd></div>
+    <div class="f"><dt>Open for</dt><dd>7 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="SES-04" data-s="open" data-t="session">
+  <summary><span class="tk-key">SES-04</span><span class="tk-title">How to use a $200,000 provincial security grant</span><span class="tk-type">Study session</span><span class="tk-date">July 21, 2026</span><span class="tk-age">5 months</span><span class="tk-status"><span class="pill gap">No follow-up found</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Staff recommended a second community safety officer truck and security cameras. Council put off the decision until a Strategic Priority Committee meeting on Aug 11, 2026. The grant must be used by Mar 31, 2027. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2026-07-21-1930-Regular-Meeting-of-Council/0c7a530b-639f-4e4b-83b6-b4ce01069fbe#page=7">July 21, 2026 minutes, page 7</a></span></dd></div>
+    <div class="f"><dt>Since then</dt><dd>Nothing further in the minutes, agendas or meeting videos we checked.</dd></div>
+    <div class="f"><dt>Open for</dt><dd>5 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="SES-05" data-s="open" data-t="session">
+  <summary><span class="tk-key">SES-05</span><span class="tk-title">Support for the Grand Slam of Curling ($20,000 a year, 2027 to 2030)</span><span class="tk-type">Study session</span><span class="tk-date">Oct 20, 2026</span><span class="tk-age">48 days</span><span class="tk-status"><span class="pill gap">No follow-up found</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council agreed to add the request to its fall 2026 study session. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2026-10-20-1930-Regular-Meeting-of-Council/c7a4a0e5-cdfb-449b-bfa3-b50c00fc0ccf#page=3">Oct 20, 2026 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Since then</dt><dd>Nothing further in the minutes, agendas or meeting videos we checked.</dd></div>
+    <div class="f"><dt>Open for</dt><dd>48 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="SES-06" data-s="open" data-t="session">
+  <summary><span class="tk-key">SES-06</span><span class="tk-title">Grant request from Agape House ($8,293.91, for 2025 and 2026 property taxes)</span><span class="tk-type">Study session</span><span class="tk-date">Oct 20, 2026</span><span class="tk-age">48 days</span><span class="tk-status"><span class="pill gap">No follow-up found</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council agreed to add the request to its fall 2026 study session. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2026-10-20-1930-Regular-Meeting-of-Council/c7a4a0e5-cdfb-449b-bfa3-b50c00fc0ccf#page=3">Oct 20, 2026 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Since then</dt><dd>Nothing further in the minutes, agendas or meeting videos we checked.</dd></div>
+    <div class="f"><dt>Open for</dt><dd>48 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2228" data-s="progress" data-t="bylaw">
+  <summary><span class="tk-key">BL-2228</span><span class="tk-title">By-law 2228: Plan of drain</span><span class="tk-type">By-law</span><span class="tk-date">June 20, 2023</span><span class="tk-age">3.5 years</span><span class="tk-status"><span class="pill part">Between readings</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Plan of drain</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230924002415/https://www.steinbach.ca/site/assets/files/1247/12_june_20-_2023.pdf#page=2">June 20, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Record</dt><dd>First and second reading on June 20, 2023. No third reading appears in the minutes.</dd></div>
+    <div class="f"><dt>Time</dt><dd>3.5 years since first reading.</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2241" data-s="progress" data-t="bylaw">
+  <summary><span class="tk-key">BL-2241</span><span class="tk-title">By-law 2241: Rezoning, 268 and 274 Home Street</span><span class="tk-type">By-law</span><span class="tk-date">Feb 20, 2024</span><span class="tk-age">2.8 years</span><span class="tk-status"><span class="pill part">Between readings</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning, 268 and 274 Home Street</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240519060420/https://www.steinbach.ca/site/assets/files/1247/2-20-2024_-_minutes.pdf#page=2">Feb 20, 2024 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Record</dt><dd>Second reading on Mar 19, 2024, subject to a development agreement. The by-law was then referred to the Municipal Board, which set a hearing for Aug 14, 2024 (R24-159). The minutes do not record the Board&#x27;s decision or a third reading.</dd></div>
+    <div class="f"><dt>Time</dt><dd>2.8 years since first reading.</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2252" data-s="progress" data-t="bylaw">
+  <summary><span class="tk-key">BL-2252</span><span class="tk-title">By-law 2252: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Oct 1, 2024</span><span class="tk-age">2.2 years</span><span class="tk-status"><span class="pill part">Between readings</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201604/https://www.steinbach.ca/site/assets/files/1247/10-1-2024_-_minutes.pdf#page=1">Oct 1, 2024 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Record</dt><dd>First reading on Oct 1, 2024. No public hearing or later reading appears in the minutes.</dd></div>
+    <div class="f"><dt>Time</dt><dd>2.2 years since first reading.</dd></div>
+  </dl>
+</details>
+<details class="tk" id="DEC-02" data-s="progress" data-t="bylaw_needed">
+  <summary><span class="tk-key">DEC-02</span><span class="tk-title">Reduced-speed school zone on Kroeker Avenue at Southwood School (R25-154)</span><span class="tk-type">Needs by-law</span><span class="tk-date">Aug 5, 2025</span><span class="tk-age">16 months</span><span class="tk-status"><span class="pill part">In progress</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Decided</dt><dd>Council resolved to create the zone. At the meeting the City Manager noted that changing a speed zone needs an amendment to the traffic by-law. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2025-08-05-1930-Regular-Meeting-of-Council/54c22323-30ea-49aa-aee7-b4de01268a18#page=2">Aug 5, 2025 minutes, page 2</a></span> <span class="src"><a href="https://www.youtube.com/watch?v=31aD4Cei8lA&amp;t=929s">the City Manager&#x27;s note</a></span></dd></div>
+    <div class="f"><dt>So far</dt><dd>By-law 2288, amending the traffic by-law, passed first reading on Dec 1, 2026. Second and third reading are still to come. <span class="src"><a href="https://www.youtube.com/watch?v=kT8hKC4terE&amp;t=1513s">Dec 1, 2026 meeting video</a></span></dd></div>
+    <div class="f"><dt>Time</dt><dd>First step 16 months after the decision. Not finished after 16 months.</dd></div>
+    <div class="f"><dt>Linked</dt><dd><a href="#BL-2288">BL-2288</a>, the by-law that carries this decision out.</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2283" data-s="progress" data-t="bylaw">
+  <summary><span class="tk-key">BL-2283</span><span class="tk-title">By-law 2283: Rezoning, Williams Creek development</span><span class="tk-type">By-law</span><span class="tk-date">July 7, 2026</span><span class="tk-age">5 months</span><span class="tk-status"><span class="pill part">Between readings</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning, Williams Creek development</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-07-07-1930-Regular-Meeting-of-Council/b819028e-c253-4dec-b18d-b4ce01078717#page=4">July 7, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Record</dt><dd>Second reading on Aug 4, 2026, subject to a development agreement. A revised version had a second public hearing on Nov 17, 2026. Rezonings commonly wait at this stage until the development agreement is signed. <span class="src"><a href="https://www.youtube.com/watch?v=JFBcVETyKJ8&amp;t=361s">Nov 17, 2026 hearing video</a></span></dd></div>
+    <div class="f"><dt>Time</dt><dd>5 months since first reading.</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2288" data-s="progress" data-t="bylaw">
+  <summary><span class="tk-key">BL-2288</span><span class="tk-title">By-law 2288: Traffic by-law amendment (Kroeker Avenue school zone; signs on boulevards)</span><span class="tk-type">By-law</span><span class="tk-date">Dec 1, 2026</span><span class="tk-age">6 days</span><span class="tk-status"><span class="pill part">Between readings</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Traffic by-law amendment (Kroeker Avenue school zone; signs on boulevards)</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://www.youtube.com/watch?v=kT8hKC4terE&amp;t=1513s">Dec 1, 2026 meeting video</a></dd></div>
+    <div class="f"><dt>Record</dt><dd>First reading on Dec 1, 2026. The minutes of that meeting are not posted yet, so this is from the meeting video.</dd></div>
+    <div class="f"><dt>Time</dt><dd>6 days since first reading.</dd></div>
+    <div class="f"><dt>Linked</dt><dd><a href="#DEC-02">DEC-02</a>, the council decision this by-law carries out.</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2281" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2281</span><span class="tk-title">By-law 2281: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Sept 1, 2026</span><span class="tk-age">35 days</span><span class="tk-status"><span class="pill ok">Denied</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-09-01-1930-Regular-Meeting-of-Council/8e28c5fc-712a-41a9-ba92-b4ce00fe957e#page=4">Sept 1, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Denied</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-10-06-1930-Regular-Meeting-of-Council/585643f9-6266-4f25-b43a-b4ec00fe7606#page=3">Oct 6, 2026 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>35 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2286" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2286</span><span class="tk-title">By-law 2286: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Sept 1, 2026</span><span class="tk-age">49 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-09-01-1930-Regular-Meeting-of-Council/8e28c5fc-712a-41a9-ba92-b4ce00fe957e#page=4">Sept 1, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-10-20-1930-Regular-Meeting-of-Council/c7a4a0e5-cdfb-449b-bfa3-b50c00fc0ccf#page=2">Oct 20, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>49 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2285" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2285</span><span class="tk-title">By-law 2285: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Aug 4, 2026</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-08-04-1930-Regular-Meeting-of-Council/18864838-d83a-4f73-b131-b4ce0105b4a4#page=5">Aug 4, 2026 minutes, page 5</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-10-20-1930-Regular-Meeting-of-Council/c7a4a0e5-cdfb-449b-bfa3-b50c00fc0ccf#page=2">Oct 20, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2227" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2227</span><span class="tk-title">By-law 2227: Plan of Works</span><span class="tk-type">By-law</span><span class="tk-date">July 21, 2026</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Plan of Works</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-07-21-1930-Regular-Meeting-of-Council/0c7a530b-639f-4e4b-83b6-b4ce01069fbe#page=7">July 21, 2026 minutes, page 7</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-08-04-1930-Regular-Meeting-of-Council/18864838-d83a-4f73-b131-b4ce0105b4a4#page=4">Aug 4, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2272" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2272</span><span class="tk-title">By-law 2272: Southeast Events Group. Inc. Lending</span><span class="tk-type">By-law</span><span class="tk-date">June 2, 2026</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Southeast Events Group. Inc. Lending</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-06-02-1930-Regular-Meeting-of-Council/0d819e68-81d2-4a58-8772-b4ce010bbcc6#page=4">June 2, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-06-16-1930-Regular-Meeting-of-Council/53f279a2-1205-4216-a96d-b4ce0108ccf9#page=3">June 16, 2026 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2274" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2274</span><span class="tk-title">By-law 2274: Land Drainage</span><span class="tk-type">By-law</span><span class="tk-date">May 19, 2026</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Land Drainage</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-05-19-1930-Regular-Meeting-of-Council/e144e3da-49ed-42d3-b76d-b4ce010ebb29#page=2">May 19, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-08-04-1930-Regular-Meeting-of-Council/18864838-d83a-4f73-b131-b4ce0105b4a4#page=4">Aug 4, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2282" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2282</span><span class="tk-title">By-law 2282: Administrative Penalty</span><span class="tk-type">By-law</span><span class="tk-date">May 19, 2026</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Administrative Penalty</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-05-19-1930-Regular-Meeting-of-Council/e144e3da-49ed-42d3-b76d-b4ce010ebb29#page=2">May 19, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-08-04-1930-Regular-Meeting-of-Council/18864838-d83a-4f73-b131-b4ce0105b4a4#page=4">Aug 4, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2278" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2278</span><span class="tk-title">By-law 2278: Public Reserve Closing</span><span class="tk-type">By-law</span><span class="tk-date">May 5, 2026</span><span class="tk-age">42 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Public Reserve Closing</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-05-05-1930-Regular-Meeting-of-Council/dfa026fa-837c-4761-aea6-b4ce011056a2#page=1">May 5, 2026 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-06-16-1930-Regular-Meeting-of-Council/53f279a2-1205-4216-a96d-b4ce0108ccf9#page=1">June 16, 2026 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>42 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2279" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2279</span><span class="tk-title">By-law 2279: Road Closing</span><span class="tk-type">By-law</span><span class="tk-date">May 5, 2026</span><span class="tk-age">42 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Road Closing</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-05-05-1930-Regular-Meeting-of-Council/dfa026fa-837c-4761-aea6-b4ce011056a2#page=1">May 5, 2026 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-06-16-1930-Regular-Meeting-of-Council/53f279a2-1205-4216-a96d-b4ce0108ccf9#page=2">June 16, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>42 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2275" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2275</span><span class="tk-title">By-law 2275: Amendment to City of Steinbach Zoning By-Law 2245</span><span class="tk-type">By-law</span><span class="tk-date">Apr 21, 2026</span><span class="tk-age">42 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Amendment to City of Steinbach Zoning By-Law 2245</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-04-21-1930-Regular-Meeting-of-Council/4469f330-733b-4e42-906c-b4ce01125889#page=4">Apr 21, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-06-02-1930-Regular-Meeting-of-Council/0d819e68-81d2-4a58-8772-b4ce010bbcc6#page=4">June 2, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>42 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2276" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2276</span><span class="tk-title">By-law 2276: 2026 Realty and Education Tax Levy</span><span class="tk-type">By-law</span><span class="tk-date">Apr 7, 2026</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>2026 Realty and Education Tax Levy</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-04-07-1930-Regular-Meeting-of-Council/94c51047-8b47-46b3-bcf0-b4ce011333d9#page=4">Apr 7, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-04-21-1930-Regular-Meeting-of-Council/4469f330-733b-4e42-906c-b4ce01125889#page=4">Apr 21, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2277" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2277</span><span class="tk-title">By-law 2277: 2026 Business Tax Levy</span><span class="tk-type">By-law</span><span class="tk-date">Apr 7, 2026</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>2026 Business Tax Levy</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-04-07-1930-Regular-Meeting-of-Council/94c51047-8b47-46b3-bcf0-b4ce011333d9#page=4">Apr 7, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-04-21-1930-Regular-Meeting-of-Council/4469f330-733b-4e42-906c-b4ce01125889#page=4">Apr 21, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2273" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2273</span><span class="tk-title">By-law 2273: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Mar 3, 2026</span><span class="tk-age">182 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-03-03-1930-Regular-Meeting-of-Council/3ba9c932-2f81-4564-aaa2-b4ce01162268#page=2">Mar 3, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-09-01-1930-Regular-Meeting-of-Council/8e28c5fc-712a-41a9-ba92-b4ce00fe957e#page=4">Sept 1, 2026 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>182 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-12" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-12</span><span class="tk-title">Why disaster assistance was denied for the Sept 11, 2025 rain (R26-020)</span><span class="tk-type">Report</span><span class="tk-date">Jan 20, 2026</span><span class="tk-age">3 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council directed staff to ask the province how the event was assessed, and to report back. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2026-01-20-1930-Regular-Meeting-of-Council/8ecbd7cf-f564-4965-97ef-b4ce01186576#page=3">Jan 20, 2026 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>Staff reported how the province assesses claims. On June 16, 2026 council asked the province to reconsider (R26-129). <span class="src"><a href="https://events.steinbach.ca/council/Detail/2026-04-21-1930-Regular-Meeting-of-Council/4469f330-733b-4e42-906c-b4ce01125889#page=3">Apr 21, 2026 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>3 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2270" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2270</span><span class="tk-title">By-law 2270: Debt Issue</span><span class="tk-type">By-law</span><span class="tk-date">Dec 16, 2025</span><span class="tk-age">49 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Debt Issue</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-12-16-1930-Regular-Meeting-of-Council/9017ef73-aa8e-4692-8598-b4de010e3c99#page=5">Dec 16, 2025 minutes, page 5</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-02-03-1930-Regular-Meeting-of-Council/fdefdb2b-11a6-4787-926d-b4ce0117c9c8#page=2">Feb 3, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>49 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2271" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2271</span><span class="tk-title">By-law 2271: Debt Issue</span><span class="tk-type">By-law</span><span class="tk-date">Dec 16, 2025</span><span class="tk-age">49 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Debt Issue</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-12-16-1930-Regular-Meeting-of-Council/9017ef73-aa8e-4692-8598-b4de010e3c99#page=5">Dec 16, 2025 minutes, page 5</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-02-03-1930-Regular-Meeting-of-Council/fdefdb2b-11a6-4787-926d-b4ce0117c9c8#page=2">Feb 3, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>49 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2268" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2268</span><span class="tk-title">By-law 2268: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Nov 18, 2025</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-11-18-1930-Regular-Meeting-of-Council/54781594-35cf-419e-9631-b4de011132e9#page=3">Nov 18, 2025 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-12-16-1930-Regular-Meeting-of-Council/9017ef73-aa8e-4692-8598-b4de010e3c99#page=2">Dec 16, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-11" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-11</span><span class="tk-title">Sio Silica environmental licence application</span><span class="tk-type">Report</span><span class="tk-date">Nov 4, 2025</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council referred the application to staff, to report back on Nov 18 if further action was needed. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2025-11-04-1930-Regular-Meeting-of-Council/dd275eff-d121-4ed9-af48-b4de0113859b#page=3">Nov 4, 2025 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>Council authorized staff to submit the City&#x27;s comments on the proposal by Dec 1, 2025 (R25-230). <span class="src"><a href="https://events.steinbach.ca/council/Detail/2025-11-18-1930-Regular-Meeting-of-Council/54781594-35cf-419e-9631-b4de011132e9#page=4">Nov 18, 2025 minutes, page 4</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2266" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2266</span><span class="tk-title">By-law 2266: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Oct 21, 2025</span><span class="tk-age">91 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-10-21-1930-Regular-Meeting-of-Council/6c055f3c-6884-4fc1-8a23-b4de01148334#page=3">Oct 21, 2025 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-01-20-1930-Regular-Meeting-of-Council/8ecbd7cf-f564-4965-97ef-b4ce01186576#page=2">Jan 20, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>91 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2269" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2269</span><span class="tk-title">By-law 2269: Road widening</span><span class="tk-type">By-law</span><span class="tk-date">Oct 21, 2025</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Road widening</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-10-21-1930-Regular-Meeting-of-Council/6c055f3c-6884-4fc1-8a23-b4de01148334#page=3">Oct 21, 2025 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-11-04-1930-Regular-Meeting-of-Council/dd275eff-d121-4ed9-af48-b4de0113859b#page=2">Nov 4, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2267" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2267</span><span class="tk-title">By-law 2267: Plan of Works</span><span class="tk-type">By-law</span><span class="tk-date">Oct 7, 2025</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Plan of Works</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-10-07-1930-Regular-Meeting-of-Council/e9a6ddad-58f7-4175-a439-b4de0115bac1#page=2">Oct 7, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-11-04-1930-Regular-Meeting-of-Council/dd275eff-d121-4ed9-af48-b4de0113859b#page=2">Nov 4, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-10" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-10</span><span class="tk-title">Results of the overnight security patrol pilot</span><span class="tk-type">Report</span><span class="tk-date">July 15, 2025</span><span class="tk-age">4 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Staff said they would report back in fall 2025 with security reports and crime statistics. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2025-07-15-1930-Regular-Meeting-of-Council/c44dbe38-2d88-4dd6-b7e1-b4de01274641#page=3">July 15, 2025 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>Staff reported on the pilot, and council continued the patrols to the end of 2025 (R25-209). <span class="src"><a href="https://events.steinbach.ca/council/Detail/2025-11-04-1930-Regular-Meeting-of-Council/dd275eff-d121-4ed9-af48-b4de0113859b#page=1">Nov 4, 2025 minutes, page 1</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>4 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-09" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-09</span><span class="tk-title">School-zone safety at Southwood School</span><span class="tk-type">Report</span><span class="tk-date">Apr 15, 2025</span><span class="tk-age">4 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council referred the school&#x27;s request to staff and asked for a report. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2025-04-15-1930-Regular-Meeting-of-Council/80fb2317-40d1-40d7-95e9-b4de012e4c71#page=3">Apr 15, 2025 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>Staff presented the City Engineer&#x27;s report, and council passed R25-154, which included a reduced-speed school zone on Kroeker Avenue. That zone needed a by-law: see the table of decisions that need a by-law. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2025-08-05-1930-Regular-Meeting-of-Council/54c22323-30ea-49aa-aee7-b4de01268a18#page=2">Aug 5, 2025 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>4 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2263" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2263</span><span class="tk-title">By-law 2263: 2025 Realty and Education Tax Levy</span><span class="tk-type">By-law</span><span class="tk-date">Apr 15, 2025</span><span class="tk-age">21 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>2025 Realty and Education Tax Levy</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-04-15-1930-Regular-Meeting-of-Council/80fb2317-40d1-40d7-95e9-b4de012e4c71#page=2">Apr 15, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-05-06-1930-Regular-Meeting-of-Council/1a8e721a-4750-4be8-b13e-b4de012d4a38#page=1">May 6, 2025 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>21 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2264" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2264</span><span class="tk-title">By-law 2264: 2025 Business Tax Levy</span><span class="tk-type">By-law</span><span class="tk-date">Apr 15, 2025</span><span class="tk-age">21 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>2025 Business Tax Levy</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-04-15-1930-Regular-Meeting-of-Council/80fb2317-40d1-40d7-95e9-b4de012e4c71#page=2">Apr 15, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-05-06-1930-Regular-Meeting-of-Council/1a8e721a-4750-4be8-b13e-b4de012d4a38#page=4">May 6, 2025 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>21 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2244" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2244</span><span class="tk-title">By-law 2244: Official Community Plan</span><span class="tk-type">By-law</span><span class="tk-date">Apr 1, 2025</span><span class="tk-age">168 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Official Community Plan</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201549/https://www.steinbach.ca/site/assets/files/1247/4-1-2025_-_minutes.pdf#page=2">Apr 1, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-09-16-1930-Regular-Meeting-of-Council/259e515e-5f98-4190-b014-b4de0122cfd1#page=4">Sept 16, 2025 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>168 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2245" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2245</span><span class="tk-title">By-law 2245: Zoning By-law (replacing Zoning By-law 2100)</span><span class="tk-type">By-law</span><span class="tk-date">Apr 1, 2025</span><span class="tk-age">294 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Zoning By-law (replacing Zoning By-law 2100)</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201549/https://www.steinbach.ca/site/assets/files/1247/4-1-2025_-_minutes.pdf#page=3">Apr 1, 2025 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-01-20-1930-Regular-Meeting-of-Council/8ecbd7cf-f564-4965-97ef-b4ce01186576#page=2">Jan 20, 2026 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>294 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2262" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2262</span><span class="tk-title">By-law 2262: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Apr 1, 2025</span><span class="tk-age">35 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201549/https://www.steinbach.ca/site/assets/files/1247/4-1-2025_-_minutes.pdf#page=5">Apr 1, 2025 minutes, page 5</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-05-06-1930-Regular-Meeting-of-Council/1a8e721a-4750-4be8-b13e-b4de012d4a38#page=2">May 6, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>35 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="SES-03" data-s="closed" data-t="session">
+  <summary><span class="tk-key">SES-03</span><span class="tk-title">Grant funding request from the Steinbach Economic Development Corporation</span><span class="tk-type">Study session</span><span class="tk-date">Mar 18, 2025</span><span class="tk-age">5 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council agreed to add the request to its July 2025 study session. <span class="src"><a href="https://web.archive.org/web/20250511201549/https://www.steinbach.ca/site/assets/files/1247/3-18-2025_-_minutes.pdf#page=6">Mar 18, 2025 minutes, page 6</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>Council resolved not to renew its grant for an economic development office when the five-year term ended on Dec 31, 2025 (R25-158). <span class="src"><a href="https://events.steinbach.ca/council/Detail/2025-08-05-1930-Regular-Meeting-of-Council/54c22323-30ea-49aa-aee7-b4de01268a18#page=2">Aug 5, 2025 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>5 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2261" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2261</span><span class="tk-title">By-law 2261: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Feb 18, 2025</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill ok">Denied</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201550/https://www.steinbach.ca/site/assets/files/1247/2-18-2025_-_minutes.pdf#page=3">Feb 18, 2025 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Denied</dt><dd><a href="https://web.archive.org/web/20250511201549/https://www.steinbach.ca/site/assets/files/1247/3-18-2025_-_minutes.pdf#page=2">Mar 18, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2255" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2255</span><span class="tk-title">By-law 2255: Local Improvement Plan 2025-01, Lift Station #1 to Lagoon Forcemain Twinning</span><span class="tk-type">By-law</span><span class="tk-date">Feb 4, 2025</span><span class="tk-age">148 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Local Improvement Plan 2025-01, Lift Station #1 to Lagoon Forcemain Twinning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201551/https://www.steinbach.ca/site/assets/files/1247/2-4-2025_-_minutes.pdf#page=1">Feb 4, 2025 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-07-02-1930-Regular-Meeting-of-Council/d6895ab1-4fda-4f8b-94dd-b4de0128b6cb#page=1">July 2, 2025 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>148 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2257" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2257</span><span class="tk-title">By-law 2257: Special Service Plan 2025-01, Residential Curbside Waste Collection</span><span class="tk-type">By-law</span><span class="tk-date">Feb 4, 2025</span><span class="tk-age">133 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Special Service Plan 2025-01, Residential Curbside Waste Collection</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201551/https://www.steinbach.ca/site/assets/files/1247/2-4-2025_-_minutes.pdf#page=2">Feb 4, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/961782a0-9841-4451-9428-b4de012974de#page=2">June 17, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>133 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-08" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-08</span><span class="tk-title">Stop-sign review at Harmony Lane and Cutlass Drive</span><span class="tk-type">Report</span><span class="tk-date">Jan 21, 2025</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council referred a letter to staff for a stop-sign review, with findings and recommendations to come back. <span class="src"><a href="https://web.archive.org/web/20250511201556/https://www.steinbach.ca/site/assets/files/1247/1-21-2025_-_minutes.pdf#page=2">Jan 21, 2025 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>The City Manager presented the City Engineer&#x27;s review, which recommended no changes. Council accepted the report. <span class="src"><a href="https://web.archive.org/web/20250511201550/https://www.steinbach.ca/site/assets/files/1247/2-18-2025_-_minutes.pdf#page=2">Feb 18, 2025 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2260" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2260</span><span class="tk-title">By-law 2260: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Jan 21, 2025</span><span class="tk-age">105 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201556/https://www.steinbach.ca/site/assets/files/1247/1-21-2025_-_minutes.pdf#page=2">Jan 21, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-05-06-1930-Regular-Meeting-of-Council/1a8e721a-4750-4be8-b13e-b4de012d4a38#page=4">May 6, 2025 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>105 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2256" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2256</span><span class="tk-title">By-law 2256: Debt Issue</span><span class="tk-type">By-law</span><span class="tk-date">Dec 17, 2024</span><span class="tk-age">197 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Debt Issue</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201557/https://www.steinbach.ca/site/assets/files/1247/12-17-2024_-_minutes.pdf#page=3">Dec 17, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2025-07-02-1930-Regular-Meeting-of-Council/d6895ab1-4fda-4f8b-94dd-b4de0128b6cb#page=2">July 2, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>197 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2259" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2259</span><span class="tk-title">By-law 2259: Administrative Penalty</span><span class="tk-type">By-law</span><span class="tk-date">Dec 17, 2024</span><span class="tk-age">35 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Administrative Penalty</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201557/https://www.steinbach.ca/site/assets/files/1247/12-17-2024_-_minutes.pdf#page=2">Dec 17, 2024 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201556/https://www.steinbach.ca/site/assets/files/1247/1-21-2025_-_minutes.pdf#page=2">Jan 21, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>35 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="DEC-01" data-s="closed" data-t="bylaw_needed">
+  <summary><span class="tk-key">DEC-01</span><span class="tk-title">New Official Community Plan and Zoning By-law (R24-234)</span><span class="tk-type">Needs by-law</span><span class="tk-date">Dec 3, 2024</span><span class="tk-age">4 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Decided</dt><dd>Council accepted staff&#x27;s recommended changes and authorized staff to prepare the two amended by-laws. <span class="src"><a href="https://web.archive.org/web/20250511201559/https://www.steinbach.ca/site/assets/files/1247/12-3-2024_-_minutes-1.pdf#page=2">Dec 3, 2024 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>By-laws 2244 (Official Community Plan) and 2245 (Zoning) had first reading on Apr 1, 2025. They passed third reading on Sept 16, 2025 and Jan 20, 2026. <span class="src"><a href="https://web.archive.org/web/20250511201549/https://www.steinbach.ca/site/assets/files/1247/4-1-2025_-_minutes.pdf#page=2">Apr 1, 2025 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>4 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2258" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2258</span><span class="tk-title">By-law 2258: Animal Control</span><span class="tk-type">By-law</span><span class="tk-date">Dec 3, 2024</span><span class="tk-age">49 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Animal Control</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201559/https://www.steinbach.ca/site/assets/files/1247/12-3-2024_-_minutes-1.pdf#page=3">Dec 3, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201556/https://www.steinbach.ca/site/assets/files/1247/1-21-2025_-_minutes.pdf#page=2">Jan 21, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>49 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-07" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-07</span><span class="tk-title">Regional library working group (R24-212)</span><span class="tk-type">Report</span><span class="tk-date">Nov 5, 2024</span><span class="tk-age">14 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council named two members to a working group that was to set out a framework for a regional library and report back. <span class="src"><a href="https://web.archive.org/web/20250511201603/https://www.steinbach.ca/site/assets/files/1247/11-5-2024_-_minutes-1.pdf#page=3">Nov 5, 2024 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>The City Manager presented the working group&#x27;s report. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2026-01-20-1930-Regular-Meeting-of-Council/8ecbd7cf-f564-4965-97ef-b4ce01186576#page=1">Jan 20, 2026 minutes, page 1</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2254" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2254</span><span class="tk-title">By-law 2254: Traffic</span><span class="tk-type">By-law</span><span class="tk-date">Nov 5, 2024</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Traffic</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201603/https://www.steinbach.ca/site/assets/files/1247/11-5-2024_-_minutes-1.pdf#page=3">Nov 5, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201556/https://www.steinbach.ca/site/assets/files/1247/1-21-2025_-_minutes.pdf#page=2">Jan 21, 2025 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2253" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2253</span><span class="tk-title">By-law 2253: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Oct 1, 2024</span><span class="tk-age">504 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201604/https://www.steinbach.ca/site/assets/files/1247/10-1-2024_-_minutes.pdf#page=1">Oct 1, 2024 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2026-02-17-1930-Regular-Meeting-of-Council/d802b7af-5d01-4a88-9cfd-b4ce0116eba8#page=3">Feb 17, 2026 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>504 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2250" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2250</span><span class="tk-title">By-law 2250: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Sept 17, 2024</span><span class="tk-age">63 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201603/https://www.steinbach.ca/site/assets/files/1247/9-17-2024_-_minutes.pdf#page=3">Sept 17, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201600/https://www.steinbach.ca/site/assets/files/1247/11-19-2024_-_minutes-v2.pdf#page=2">Nov 19, 2024 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>63 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2198" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2198</span><span class="tk-title">By-law 2198: Street widening</span><span class="tk-type">By-law</span><span class="tk-date">July 16, 2024</span><span class="tk-age">21 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Street widening</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201607/https://www.steinbach.ca/site/assets/files/1247/7-16-2024_-_minutes.pdf#page=3">July 16, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201605/https://www.steinbach.ca/site/assets/files/1247/8-6-2024_-_minutes.pdf#page=2">Aug 6, 2024 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>21 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-05" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-05</span><span class="tk-title">Standing water near Chrysler Gate</span><span class="tk-type">Report</span><span class="tk-date">May 21, 2024</span><span class="tk-age">56 days</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council referred a drainage letter to staff for review and a report. <span class="src"><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/5-21-2024_-_minutes.pdf#page=2">May 21, 2024 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>The City Manager presented the findings, and council received the report as information. <span class="src"><a href="https://web.archive.org/web/20250511201607/https://www.steinbach.ca/site/assets/files/1247/7-16-2024_-_minutes.pdf#page=1">July 16, 2024 minutes, page 1</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>56 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2246" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2246</span><span class="tk-title">By-law 2246: Public reserve closing</span><span class="tk-type">By-law</span><span class="tk-date">May 21, 2024</span><span class="tk-age">42 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Public reserve closing</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/5-21-2024_-_minutes.pdf#page=1">May 21, 2024 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/7-2-2024_-_minutes.pdf#page=1">July 2, 2024 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>42 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2249" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2249</span><span class="tk-title">By-law 2249: Street renaming</span><span class="tk-type">By-law</span><span class="tk-date">May 21, 2024</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Street renaming</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/5-21-2024_-_minutes.pdf#page=1">May 21, 2024 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/6-18-2024_-_minutes.pdf#page=4">June 18, 2024 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2243" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2243</span><span class="tk-title">By-law 2243: Tax Certificate Fee</span><span class="tk-type">By-law</span><span class="tk-date">Apr 16, 2024</span><span class="tk-age">21 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Tax Certificate Fee</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/4-16-2024_-_minutes.pdf#page=3">Apr 16, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/5-7-2024_-_minutes.pdf#page=1">May 7, 2024 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>21 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2247" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2247</span><span class="tk-title">By-law 2247: Realty and Education Tax Levy</span><span class="tk-type">By-law</span><span class="tk-date">Apr 16, 2024</span><span class="tk-age">21 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Realty and Education Tax Levy</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/4-16-2024_-_minutes.pdf#page=3">Apr 16, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/5-7-2024_-_minutes.pdf#page=2">May 7, 2024 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>21 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2248" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2248</span><span class="tk-title">By-law 2248: Business Tax Levy</span><span class="tk-type">By-law</span><span class="tk-date">Apr 16, 2024</span><span class="tk-age">21 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Business Tax Levy</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/4-16-2024_-_minutes.pdf#page=3">Apr 16, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/5-7-2024_-_minutes.pdf#page=2">May 7, 2024 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>21 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2242" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2242</span><span class="tk-title">By-law 2242: Street renaming</span><span class="tk-type">By-law</span><span class="tk-date">Feb 20, 2024</span><span class="tk-age">42 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Street renaming</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240519060420/https://www.steinbach.ca/site/assets/files/1247/2-20-2024_-_minutes.pdf#page=3">Feb 20, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/4-2-2024_-_minutes.pdf#page=4">Apr 2, 2024 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>42 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2236" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2236</span><span class="tk-title">By-law 2236: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Feb 6, 2024</span><span class="tk-age">70 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240519042533/https://www.steinbach.ca/site/assets/files/1247/2-6-2024_-_minutes.pdf#page=1">Feb 6, 2024 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/4-16-2024_-_minutes.pdf#page=2">Apr 16, 2024 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>70 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2235" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2235</span><span class="tk-title">By-law 2235: Public reserve closing</span><span class="tk-type">By-law</span><span class="tk-date">Jan 16, 2024</span><span class="tk-age">35 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Public reserve closing</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20250807010734/https://www.steinbach.ca/site/assets/files/1247/1-16-2024_-_minutes.pdf#page=7">Jan 16, 2024 minutes, page 7</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20240519060420/https://www.steinbach.ca/site/assets/files/1247/2-20-2024_-_minutes.pdf#page=1">Feb 20, 2024 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>35 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2237" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2237</span><span class="tk-title">By-law 2237: Public reserve closing</span><span class="tk-type">By-law</span><span class="tk-date">Dec 19, 2023</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Public reserve closing</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240519060644/https://www.steinbach.ca/site/assets/files/1247/12-19-2023_-_minutes.pdf#page=2">Dec 19, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250807010734/https://www.steinbach.ca/site/assets/files/1247/1-16-2024_-_minutes.pdf#page=3">Jan 16, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2238" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2238</span><span class="tk-title">By-law 2238: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">Dec 19, 2023</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240519060644/https://www.steinbach.ca/site/assets/files/1247/12-19-2023_-_minutes.pdf#page=2">Dec 19, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20250807010734/https://www.steinbach.ca/site/assets/files/1247/1-16-2024_-_minutes.pdf#page=2">Jan 16, 2024 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2239" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2239</span><span class="tk-title">By-law 2239: Debenture</span><span class="tk-type">By-law</span><span class="tk-date">Dec 19, 2023</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Debenture</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240519060644/https://www.steinbach.ca/site/assets/files/1247/12-19-2023_-_minutes.pdf#page=3">Dec 19, 2023 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20240519060719/https://www.steinbach.ca/site/assets/files/1247/3-5-2024_-_minutes.pdf#page=3">Mar 5, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2240" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2240</span><span class="tk-title">By-law 2240: Debenture</span><span class="tk-type">By-law</span><span class="tk-date">Dec 19, 2023</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Debenture</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240519060644/https://www.steinbach.ca/site/assets/files/1247/12-19-2023_-_minutes.pdf#page=3">Dec 19, 2023 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20240519060719/https://www.steinbach.ca/site/assets/files/1247/3-5-2024_-_minutes.pdf#page=3">Mar 5, 2024 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-04" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-04</span><span class="tk-title">Traffic at Hespeler Street and Loewen Boulevard</span><span class="tk-type">Report</span><span class="tk-date">Nov 7, 2023</span><span class="tk-age">5 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council asked staff for a traffic count, a comparison with the 2016 to 2019 studies, and a recommendation. <span class="src"><a href="https://web.archive.org/web/20240126005437/https://www.steinbach.ca/site/assets/files/1247/11-7-2023_-_minutes.pdf#page=2">Nov 7, 2023 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>The City Manager presented the traffic count report. A motion to install a three-way stop was then defeated, 3 votes to 4. <span class="src"><a href="https://web.archive.org/web/20250511201609/https://www.steinbach.ca/site/assets/files/1247/4-16-2024_-_minutes.pdf#page=2">Apr 16, 2024 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>5 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2233" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2233</span><span class="tk-title">By-law 2233: Development fees (replacing by-laws 2217, 1883 and 2128)</span><span class="tk-type">By-law</span><span class="tk-date">Oct 17, 2023</span><span class="tk-age">21 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Development fees (replacing by-laws 2217, 1883 and 2128)</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240126005502/https://www.steinbach.ca/site/assets/files/1247/10-17-2023_-_minutes.pdf#page=1">Oct 17, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20240126005437/https://www.steinbach.ca/site/assets/files/1247/11-7-2023_-_minutes.pdf#page=1">Nov 7, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>21 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2232" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2232</span><span class="tk-title">By-law 2232: Public Lane closing - First Street</span><span class="tk-type">By-law</span><span class="tk-date">Oct 3, 2023</span><span class="tk-age">35 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Public Lane closing - First Street</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240126005529/https://www.steinbach.ca/site/assets/files/1247/october_3-_2023.pdf#page=1">Oct 3, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20240126005437/https://www.steinbach.ca/site/assets/files/1247/11-7-2023_-_minutes.pdf#page=2">Nov 7, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>35 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2229" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2229</span><span class="tk-title">By-law 2229: Public Reserve opening - Main Street</span><span class="tk-type">By-law</span><span class="tk-date">Sept 5, 2023</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Public Reserve opening - Main Street</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20240126005615/https://www.steinbach.ca/site/assets/files/1247/9-5-2023_-_minutes.pdf#page=2">Sept 5, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20240126005552/https://www.steinbach.ca/site/assets/files/1247/9-19-2023_-_minutes.pdf#page=1">Sept 19, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2234" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2234</span><span class="tk-title">By-law 2234: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">July 18, 2023</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230924013109/https://www.steinbach.ca/site/assets/files/1247/7-18-2023_-_minutes.pdf#page=3">July 18, 2023 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230924000947/https://www.steinbach.ca/site/assets/files/1247/8-15-2023_-_minutes.pdf#page=1">Aug 15, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2230" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2230</span><span class="tk-title">By-law 2230: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">July 4, 2023</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230924005102/https://www.steinbach.ca/site/assets/files/1247/7-4-2023_-_minutes.pdf#page=1">July 4, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230924011942/https://www.steinbach.ca/site/assets/files/1247/8-1-2023_-_minutes.pdf#page=2">Aug 1, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2231" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2231</span><span class="tk-title">By-law 2231: Rezoning</span><span class="tk-type">By-law</span><span class="tk-date">July 4, 2023</span><span class="tk-age">28 days</span><span class="tk-status"><span class="pill ok">Denied</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Rezoning</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230924005102/https://www.steinbach.ca/site/assets/files/1247/7-4-2023_-_minutes.pdf#page=1">July 4, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Denied</dt><dd><a href="https://web.archive.org/web/20230924011942/https://www.steinbach.ca/site/assets/files/1247/8-1-2023_-_minutes.pdf#page=4">Aug 1, 2023 minutes, page 4</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>28 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-03" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-03</span><span class="tk-title">Two-hour parking on Henry Street and Ash Avenue</span><span class="tk-type">Report</span><span class="tk-date">May 16, 2023</span><span class="tk-age">5 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council asked staff for a report and a recommendation. <span class="src"><a href="https://web.archive.org/web/20230924013405/https://www.steinbach.ca/site/assets/files/1247/may_16-_2023_minutes.pdf#page=2">May 16, 2023 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>Council accepted the parking report and extended the two-hour zones on Henry Street (R23-196). <span class="src"><a href="https://web.archive.org/web/20240126005529/https://www.steinbach.ca/site/assets/files/1247/october_3-_2023.pdf#page=1">Oct 3, 2023 minutes, page 1</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>5 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2224" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2224</span><span class="tk-title">By-law 2224: Plan of works</span><span class="tk-type">By-law</span><span class="tk-date">May 2, 2023</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Plan of works</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609091008/https://www.steinbach.ca/site/assets/files/1247/may_2-_2023_approved_council_minutes.pdf#page=2">May 2, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230924013405/https://www.steinbach.ca/site/assets/files/1247/may_16-_2023_minutes.pdf#page=1">May 16, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2225" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2225</span><span class="tk-title">By-law 2225: Realty and Education Tax Levy</span><span class="tk-type">By-law</span><span class="tk-date">May 2, 2023</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Realty and Education Tax Levy</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609091008/https://www.steinbach.ca/site/assets/files/1247/may_2-_2023_approved_council_minutes.pdf#page=2">May 2, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230924013405/https://www.steinbach.ca/site/assets/files/1247/may_16-_2023_minutes.pdf#page=1">May 16, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2226" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2226</span><span class="tk-title">By-law 2226: Business Tax Levy</span><span class="tk-type">By-law</span><span class="tk-date">May 2, 2023</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Business Tax Levy</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609091008/https://www.steinbach.ca/site/assets/files/1247/may_2-_2023_approved_council_minutes.pdf#page=2">May 2, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230924013405/https://www.steinbach.ca/site/assets/files/1247/may_16-_2023_minutes.pdf#page=1">May 16, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2223" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2223</span><span class="tk-title">By-law 2223: Local Improvement Plan 2023-04, Event Centre Construction</span><span class="tk-type">By-law</span><span class="tk-date">Feb 7, 2023</span><span class="tk-age">189 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Local Improvement Plan 2023-04, Event Centre Construction</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609074918/https://www.steinbach.ca/site/assets/files/1247/03_february_7-_2023-1.pdf#page=1">Feb 7, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230924000947/https://www.steinbach.ca/site/assets/files/1247/8-15-2023_-_minutes.pdf#page=3">Aug 15, 2023 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>189 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2218" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2218</span><span class="tk-title">By-law 2218: Public Reserve closing - Acres Drive</span><span class="tk-type">By-law</span><span class="tk-date">Jan 17, 2023</span><span class="tk-age">63 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Public Reserve closing - Acres Drive</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609091147/https://www.steinbach.ca/site/assets/files/1247/2m_-_january_17-_2023.pdf#page=2">Jan 17, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230609085234/https://www.steinbach.ca/site/assets/files/1247/06_march_21-_2023.pdf#page=3">Mar 21, 2023 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>63 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-02" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-02</span><span class="tk-title">Traffic-light timing on PTH 12 North</span><span class="tk-type">Report</span><span class="tk-date">Jan 3, 2023</span><span class="tk-age">4 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council asked staff to meet Manitoba Transportation and Infrastructure about the timing of the lights. <span class="src"><a href="https://web.archive.org/web/20230609084949/https://www.steinbach.ca/site/assets/files/1247/1m_-_january_3-_2023.pdf#page=3">Jan 3, 2023 minutes, page 3</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>The City Manager reported back: the province had reviewed the corridor and found several intersections whose signal programming needed correcting. <span class="src"><a href="https://web.archive.org/web/20230609091008/https://www.steinbach.ca/site/assets/files/1247/may_2-_2023_approved_council_minutes.pdf#page=2">May 2, 2023 minutes, page 2</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>4 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2197" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2197</span><span class="tk-title">By-law 2197: Plan of Drain</span><span class="tk-type">By-law</span><span class="tk-date">Jan 3, 2023</span><span class="tk-age">14 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Plan of Drain</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609084949/https://www.steinbach.ca/site/assets/files/1247/1m_-_january_3-_2023.pdf#page=1">Jan 3, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230609091147/https://www.steinbach.ca/site/assets/files/1247/2m_-_january_17-_2023.pdf#page=1">Jan 17, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>14 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2220" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2220</span><span class="tk-title">By-law 2220: Local Improvement Plan 2023-01, Fire Department Ladder Truck</span><span class="tk-type">By-law</span><span class="tk-date">Jan 3, 2023</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Local Improvement Plan 2023-01, Fire Department Ladder Truck</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609084949/https://www.steinbach.ca/site/assets/files/1247/1m_-_january_3-_2023.pdf#page=2">Jan 3, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230609085234/https://www.steinbach.ca/site/assets/files/1247/06_march_21-_2023.pdf#page=1">Mar 21, 2023 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2221" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2221</span><span class="tk-title">By-law 2221: Local Improvement Plan 2023-02, Lift Station No. 2 upgrade</span><span class="tk-type">By-law</span><span class="tk-date">Jan 3, 2023</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Local Improvement Plan 2023-02, Lift Station No. 2 upgrade</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609084949/https://www.steinbach.ca/site/assets/files/1247/1m_-_january_3-_2023.pdf#page=2">Jan 3, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230609085234/https://www.steinbach.ca/site/assets/files/1247/06_march_21-_2023.pdf#page=2">Mar 21, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2222" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2222</span><span class="tk-title">By-law 2222: Local Improvement Plan 2023-03, Barkman Avenue and Penner Street renewal</span><span class="tk-type">By-law</span><span class="tk-date">Jan 3, 2023</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Local Improvement Plan 2023-03, Barkman Avenue and Penner Street renewal</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609084949/https://www.steinbach.ca/site/assets/files/1247/1m_-_january_3-_2023.pdf#page=2">Jan 3, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230609085234/https://www.steinbach.ca/site/assets/files/1247/06_march_21-_2023.pdf#page=2">Mar 21, 2023 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="REP-01" data-s="closed" data-t="report">
+  <summary><span class="tk-key">REP-01</span><span class="tk-title">Hosting the RCMP Musical Ride</span><span class="tk-type">Report</span><span class="tk-date">Dec 6, 2022</span><span class="tk-age">4 months</span><span class="tk-status"><span class="pill good">Came back</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Asked</dt><dd>Council asked staff for a report on what hosting the ride would involve. <span class="src"><a href="https://events.steinbach.ca/council/Detail/2022-12-06-1930-Regular-Meeting-of-Council/706958c8-4f47-4319-ac28-b4e3013c3e10#page=4">Dec 6, 2022 minutes, page 4</a></span></dd></div>
+    <div class="f"><dt>Came back</dt><dd>Council resolved not to host the ride (R23-066). <span class="src"><a href="https://web.archive.org/web/20230609080559/https://www.steinbach.ca/site/assets/files/1247/april_4-_2023_approved_minutes.pdf#page=1">Apr 4, 2023 minutes, page 1</a></span></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>4 months</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2219" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2219</span><span class="tk-title">By-law 2219: To cancel the borrowing authority for Acres Drive Street construction</span><span class="tk-type">By-law</span><span class="tk-date">Dec 6, 2022</span><span class="tk-age">77 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>To cancel the borrowing authority for Acres Drive Street construction</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2022-12-06-1930-Regular-Meeting-of-Council/706958c8-4f47-4319-ac28-b4e3013c3e10#page=2">Dec 6, 2022 minutes, page 2</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://web.archive.org/web/20230609071040/https://www.steinbach.ca/site/assets/files/1247/february_21-_2023_minutes.pdf#page=3">Feb 21, 2023 minutes, page 3</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>77 days</dd></div>
+  </dl>
+</details>
+<details class="tk" id="BL-2166" data-s="closed" data-t="bylaw">
+  <summary><span class="tk-key">BL-2166</span><span class="tk-title">By-law 2166: Road closing and street renaming</span><span class="tk-type">By-law</span><span class="tk-date">Nov 1, 2022</span><span class="tk-age">35 days</span><span class="tk-status"><span class="pill good">Passed</span></span></summary>
+  <dl class="tk-body">
+    <div class="f"><dt>Kind</dt><dd>Road closing and street renaming</dd></div>
+    <div class="f"><dt>First reading</dt><dd><a href="https://web.archive.org/web/20230609074716/https://www.steinbach.ca/site/assets/files/1247/22m_-_november_1-_2022.pdf#page=6">Nov 1, 2022 minutes, page 6</a></dd></div>
+    <div class="f"><dt>Third reading</dt><dd><a href="https://events.steinbach.ca/council/Detail/2022-12-06-1930-Regular-Meeting-of-Council/706958c8-4f47-4319-ac28-b4e3013c3e10#page=1">Dec 6, 2022 minutes, page 1</a></dd></div>
+    <div class="f"><dt>Time taken</dt><dd>35 days</dd></div>
+  </dl>
+</details>
+  <p class="empty" id="empty" hidden>Nothing of this type has this status.</p>
+</div>
+<p class="note">The list is also a <a href="data/open-items.csv">spreadsheet file (CSV)</a>. Know of a follow-up we missed? Email <a href="mailto:steinbachcitycouncilreporting@gmail.com">steinbachcitycouncilreporting@gmail.com</a>.</p>
+
+<details class="fold" open>
+  <summary>What the record shows</summary>
+  <div>
+  <ul>
+    <li><strong>Most reports come back.</strong> The minutes record council asking staff to report back 14 times. 11 of those 14 came back to a public meeting, half of them within 112 days. The longest took 14 months (<a href="#REP-07">REP-07</a>).</li>
+    <li><strong>Most by-laws finish.</strong> Of the 69 by-laws given first reading, 61 passed third reading and 3 were denied. Half of the 61 passed within 42 days.</li>
+    <li><strong>Study sessions leave no record.</strong> 6 requests were sent to a study session, a committee meeting or a later agenda. 1 of the 6 returned to a regular meeting. Those sessions have no public minutes, so a decision made there, including a decision to do nothing, does not appear.</li>
+  </ul>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>What the types and statuses mean</summary>
+  <div>
+  <ul>
+    <li><strong>Report (REP):</strong> council asked staff to look into something and bring it back, by resolution or by &ldquo;consensus of council&rdquo;.</li>
+    <li><strong>Study session (SES):</strong> council sent a request to a study session, a Strategic Priority Committee meeting or a later agenda.</li>
+    <li><strong>Needs by-law (DEC):</strong> a resolution that cannot take effect until a by-law is passed or changed. The minutes do not mark these, so the list holds only the ones we know of. There may be others.</li>
+    <li><strong>By-law (BL):</strong> a by-law needs three readings, and Manitoba law allows no more than two at one meeting. &ldquo;Between readings&rdquo; means first reading but not yet third. That is often for an ordinary reason: a rezoning usually waits after second reading until the developer signs an agreement with the City.</li>
+    <li><strong>Closed</strong> means the next step is in the record: the report came back, or the by-law passed or was denied.</li>
+  </ul>
+  </div>
+</details>
+
+<details class="fold">
+  <summary>How this page is made</summary>
+  <div>
+  <ul>
+    <li><strong>The source is the City's minutes.</strong> We read all 98 sets of council minutes from Nov 1, 2022 to Nov 3, 2026, including organizational and inaugural meetings. Each row links to the page of the minutes it comes from. The minutes and the meeting videos are the official record.</li>
+    <li><strong>By-laws are matched by number.</strong> Software reads every first, second and third reading in the minutes and groups them by by-law number. By-laws whose first reading was before November 2022 are left out. The &ldquo;kind&rdquo; is the description printed in the minutes. One by-law number in the minutes differs from that meeting's agenda and video (Nov 18, 2025: 2286 where the agenda has 2268); we use the agenda's number.</li>
+    <li><strong>Requests for a report are found by their wording</strong>, such as &ldquo;consensus of council&rdquo;, &ldquo;report back&rdquo; and &ldquo;future meeting&rdquo;. A person then reads the later minutes for the follow-up. A request recorded in other words, or made only in the video, can be missed.</li>
+    <li><strong>The newest meetings are checked by video.</strong> Minutes are posted after council approves them at a later meeting. For meetings without posted minutes we check the agenda and the video for each active row.</li>
+    <li><strong>What is left out.</strong> Conditions attached to planning approvals, such as a development agreement or a lot grading plan, are settled between the applicant and staff and are not tracked. Neither are appointments moved to a later meeting, letters council asked staff to send, or contracts and purchases.</li>
+  </ul>
+  <p>If a row is wrong, or a follow-up happened that we did not find, please email <a href="mailto:steinbachcitycouncilreporting@gmail.com">steinbachcitycouncilreporting@gmail.com</a> with the meeting date. We check every report against the minutes and the video, and correct the page.</p>
+  </div>
+</details>
+
+<footer class="site">
+  <p><a href="../">Steinbach City Council Reporting</a> &middot; An independent summary of public council meetings. Not affiliated with the City of Steinbach. &middot; <a href="../how-its-made/">How it's made</a> &middot; <a href="../privacy/">Privacy</a></p>
+</footer>
+
+</main>
+<script>
+(function () {
+  var tabs = document.getElementById('tabs'), types = document.getElementById('types'), empty = document.getElementById('empty');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.tk'));
+  var s = 'active', t = 'all';
+  function press(box, attr, val) {
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false');
+    });
+  }
+  function render() {
+    var shown = 0;
+    rows.forEach(function (r) {
+      var rs = r.getAttribute('data-s');
+      var ok = (s === 'active' ? rs !== 'closed' : rs === s) && (t === 'all' || r.getAttribute('data-t') === t);
+      r.hidden = !ok; if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    press(tabs, 'data-s', s); press(types, 'data-t', t);
+  }
+  function show(id) {  // a link to one row: switch to its tab and open it
+    var r = id && document.getElementById(id);
+    if (!r || !r.classList.contains('tk')) return;
+    var rs = r.getAttribute('data-s');
+    s = rs === 'closed' ? 'closed' : 'active'; t = 'all';
+    render(); r.open = true; r.scrollIntoView();
+  }
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { s = b.getAttribute('data-s'); render(); } });
+  types.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { t = b.getAttribute('data-t'); render(); } });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  tabs.hidden = false; types.hidden = false;
+  render(); show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

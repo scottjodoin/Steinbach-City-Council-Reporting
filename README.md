@@ -29,6 +29,7 @@ Plain-language summaries of what Steinbach City Council has said and decided, wi
 - [Recorded public deliberation on Steinbach City Council](council-deliberation/) — provisional, AI-coded Public Judgment & Deliberation Index for all 103 regular meetings, with the [methodology](council-deliberation/methodology/) and a downloadable data workbook.
 - [Who moves council's public-hearing motions?](public-hearing-motions/) — The 203 motions on public-hearing matters (Jan 2022 – Sept 2026), counted by mover and seconder, each with a summary, impact rating, video moment and minutes page.
 - [What the new council inherits](action-list/) — The decisions, promised reports and unanswered questions the council sworn in on November 3, 2026 takes over, drawn from all 17 topic reports: what comes up first (the 2027 budget in a reassessment year, wastewater funding, the $200,000 safety grant deadline), open items by theme, and the status of our 40 pre-election questions. The pre-election list is kept as an [archive](action-list/before-the-election/).
+- [Open resolutions tracker](open-resolutions/) — Which council decisions are still waiting on a next step: by-laws between readings, reports council asked staff for, and decisions that need a by-law, from the minutes since November 2022. Built by `scripts/build_open_resolutions.py` from `data/open-resolutions/items.json`.
 - [Serving Steinbach well: an action plan for council](action-list/candidate-action-plan/) — Practical steps drawn from these reports, for candidates and the new council.
 
 ## Site layout
