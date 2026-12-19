@@ -43,6 +43,14 @@
   .note-line { font-size: 0.85em; color: var(--muted, #555); margin: 0.3rem 0 0.8rem; }
   table.levy small { color: var(--muted, #555); font-size: 0.82em; }
 
+  .ledger { border: 2px solid var(--rule, #ccc); border-radius: 8px; padding: 0.7rem 0.9rem; margin: 1rem 0; }
+  .ledger h3 { margin: 0 0 0.4rem; font-size: 1.05em; }
+  .ledger-t { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+  .ledger-t td { padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--rule, #ddd); }
+  .ledger-t td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ledger-t tr.ledger-total td { font-weight: 700; border-top: 2px solid var(--muted, #555); font-size: 1.05em; }
+  .ledger-t tr.ledger-aside td { color: var(--muted, #555); font-size: 0.92em; border-bottom: 0; }
+
   .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:1rem 0; }
   .tile { background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:.6rem .8rem; }
   .tile b { display:block; font-family:var(--font-head); font-size:1.7rem; line-height:1.15; }
@@ -124,6 +132,18 @@
 </div>
 
 <section>
+<div class="ledger">
+<h3>How much levy money should still be available for sidewalks?</h3>
+<table class="ledger-t">
+<tr><td>Collected through the sidewalk levy, 2014&ndash;2025 (11 years found)</td><td class=n>$1,589,648</td><td class=n>3,278 m</td></tr>
+<tr><td>Minus: spent on sidewalks from the levy&rsquo;s reserve</td><td class=n>&minus;$814,044</td><td class=n>&minus;1,678 m</td></tr>
+<tr class="ledger-total"><td>Should still be available for sidewalks</td><td class=n>$775,604</td><td class=n>1,599 m</td></tr>
+<tr class="ledger-aside"><td>Not from the levy: also spent on sidewalks from federal gas tax money</td><td class=n>$433,790</td><td class=n>894 m</td></tr>
+</table>
+<p>At the City&rsquo;s own estimate of $485 a metre, the money that should still be available would build about <strong>1,599 metres (1.6 km)</strong> of sidewalk. The gas tax spending doesn&rsquo;t reduce that figure, because it wasn&rsquo;t levy money.</p>
+<p class="note-line">Not included: 2022, whose figures weren&rsquo;t found; any balance from before 2014; and interest the reserve earns. Because the by-law lets the reserve pay for other growth projects, some of this money may already have gone elsewhere. That is the first question for the City: is the sidewalk money tracked separately, and what is its balance today?</p>
+</div>
+
 <h2>Conclusion: is the City keeping up?</h2>
 <p><strong>Since 2019 the City has not kept up: far less of the sidewalk levy has been spent on sidewalks than has been collected. Where levy money was spent on sidewalks, the sidewalks were built.</strong></p>
 <ul>
@@ -268,19 +288,19 @@
 <path class="s2" d="M716.3,284.0 V175.3 Q716.3,171.3 720.3,171.3 H730.7 Q734.7,171.3 734.7,175.3 V284.0 Z"><title>2025: spent $185,000, about 381 m</title></path>
 <text x="715.3" y="300" text-anchor="middle" class="ax">2025</text>
 </svg>
-<div class="tablewrap"><table class=levy><tr><th>Year</th><th class=n>Collected</th><th class=n>Budgeted</th><th class=n>Spent</th><th class=n>Collected but not yet spent (running total)</th><th>Note</th></tr><tr><td><a href="sources/reserve-transfers-2014.pdf">2014</a></td><td class=n>$162,258<br><small>335 m</small></td><td class=n>$210,000</td><td class=n>$185,900<br><small>383 m</small></td><td class=n>&minus;$23,642<br><small>spent more than collected</small></td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2015.pdf">2015</a></td><td class=n>$28,394<br><small>59 m</small></td><td class=n>$0</td><td class=n>$0<br><small>0 m</small></td><td class=n>$4,752<br><small>10 m</small></td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2016.pdf">2016</a></td><td class=n>$82,661<br><small>170 m</small></td><td class=n>$250,000</td><td class=n>$232,647<br><small>480 m</small></td><td class=n>&minus;$145,234<br><small>spent more than collected</small></td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2017.pdf">2017</a></td><td class=n>$113,529<br><small>234 m</small></td><td class=n>$135,000</td><td class=n>$100,498<br><small>207 m</small></td><td class=n>&minus;$132,202<br><small>spent more than collected</small></td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2018.pdf">2018</a></td><td class=n>$95,491<br><small>197 m</small></td><td class=n>$190,000</td><td class=n>$110,000<br><small>227 m</small></td><td class=n>&minus;$146,711<br><small>spent more than collected</small></td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2019.pdf">2019</a></td><td class=n>$147,324<br><small>304 m</small></td><td class=n>$0</td><td class=n>$0<br><small>0 m</small></td><td class=n>$613<br><small>1 m</small></td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2020.pdf">2020</a></td><td class=n>$118,644<br><small>245 m</small></td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>$119,257<br><small>246 m</small></td><td class=note>page listing reserve spending missing from the copy</td></tr>
-<tr><td><a href="sources/reserve-transfers-2021.pdf">2021</a></td><td class=n>$223,890<br><small>462 m</small></td><td class=n>$100,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$343,147<br><small>708 m</small></td><td class=note>Brandt Street budgeted, not spent</td></tr>
-<tr><td>2022</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=note>schedule not found; sidewalks were built (Brandt St, McKenzie Ave, Wyndham Estates)</td></tr>
-<tr><td><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/6-18-2024_-_minutes.pdf#page=6">2023</a></td><td class=n>$200,272<br><small>413 m</small></td><td class=n>$15,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$543,419<br><small>1,120 m</small></td><td class=note>Loewen Blvd budgeted, not spent</td></tr>
-<tr><td><a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=15">2024</a></td><td class=n>$196,055<br><small>404 m</small></td><td class=n>$15,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$739,474<br><small>1,525 m</small></td><td class=note>Loewen Blvd budgeted, not spent</td></tr>
-<tr><td><a href="https://events.steinbach.ca/council/Detail/2026-06-16-1930-Regular-Meeting-of-Council/7ffc84e5-c5df-4f02-a649-b4ce0108fbed#page=28">2025</a></td><td class=n>$221,130<br><small>456 m</small></td><td class=n>$215,000</td><td class=n>$185,000<br><small>381 m</small></td><td class=n>$775,604<br><small>1,599 m</small></td><td class=note>Loewen Blvd ($30,000) not spent</td></tr>
-<tr class=tot><td>2014&ndash;2025</td><td class=n>$1,589,648<br><small>3,278 m</small></td><td class=n>$1,130,000</td><td class=n>$814,044<br><small>1,678 m</small></td><td class=n>$775,604<br><small>1,599 m</small></td><td class=note>2022 not included</td></tr></table><p class="note-line">Not in this table: sidewalks paid with federal gas tax money, which is not the levy (2014 $50,000; 2016 $148,790; 2017 $50,000; 2018 $50,000; 2020 $60,000; 2025 $75,000; $433,790 in all). Metres (small type) are dollars at the City&rsquo;s estimate of $485 a metre.</p></div>
+<div class="tablewrap"><table class=levy><tr><th>Year</th><th class=n>Collected</th><th class=n>Budgeted</th><th class=n>Spent</th><th class=n>Collected but not yet spent (running total)</th><th class=n>Gas tax spent on sidewalks (not the levy)</th><th>Note</th></tr><tr><td><a href="sources/reserve-transfers-2014.pdf">2014</a></td><td class=n>$162,258<br><small>335 m</small></td><td class=n>$210,000</td><td class=n>$185,900<br><small>383 m</small></td><td class=n>&minus;$23,642<br><small>spent more than collected</small></td><td class=n>$50,000</td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2015.pdf">2015</a></td><td class=n>$28,394<br><small>59 m</small></td><td class=n>$0</td><td class=n>$0<br><small>0 m</small></td><td class=n>$4,752<br><small>10 m</small></td><td class=n>$0</td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2016.pdf">2016</a></td><td class=n>$82,661<br><small>170 m</small></td><td class=n>$250,000</td><td class=n>$232,647<br><small>480 m</small></td><td class=n>&minus;$145,234<br><small>spent more than collected</small></td><td class=n>$148,790</td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2017.pdf">2017</a></td><td class=n>$113,529<br><small>234 m</small></td><td class=n>$135,000</td><td class=n>$100,498<br><small>207 m</small></td><td class=n>&minus;$132,202<br><small>spent more than collected</small></td><td class=n>$50,000</td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2018.pdf">2018</a></td><td class=n>$95,491<br><small>197 m</small></td><td class=n>$190,000</td><td class=n>$110,000<br><small>227 m</small></td><td class=n>&minus;$146,711<br><small>spent more than collected</small></td><td class=n>$50,000</td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2019.pdf">2019</a></td><td class=n>$147,324<br><small>304 m</small></td><td class=n>$0</td><td class=n>$0<br><small>0 m</small></td><td class=n>$613<br><small>1 m</small></td><td class=n>$0</td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2020.pdf">2020</a></td><td class=n>$118,644<br><small>245 m</small></td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>$119,257<br><small>246 m</small></td><td class=n>$60,000</td><td class=note>page listing reserve spending missing from the copy</td></tr>
+<tr><td><a href="sources/reserve-transfers-2021.pdf">2021</a></td><td class=n>$223,890<br><small>462 m</small></td><td class=n>$100,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$343,147<br><small>708 m</small></td><td class=n>$0</td><td class=note>Brandt Street budgeted, not spent</td></tr>
+<tr><td>2022</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=note>schedule not found; sidewalks were built (Brandt St, McKenzie Ave, Wyndham Estates)</td></tr>
+<tr><td><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/6-18-2024_-_minutes.pdf#page=6">2023</a></td><td class=n>$200,272<br><small>413 m</small></td><td class=n>$15,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$543,419<br><small>1,120 m</small></td><td class=n>$0</td><td class=note>Loewen Blvd budgeted, not spent</td></tr>
+<tr><td><a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=15">2024</a></td><td class=n>$196,055<br><small>404 m</small></td><td class=n>$15,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$739,474<br><small>1,525 m</small></td><td class=n>$0</td><td class=note>Loewen Blvd budgeted, not spent</td></tr>
+<tr><td><a href="https://events.steinbach.ca/council/Detail/2026-06-16-1930-Regular-Meeting-of-Council/7ffc84e5-c5df-4f02-a649-b4ce0108fbed#page=28">2025</a></td><td class=n>$221,130<br><small>456 m</small></td><td class=n>$215,000</td><td class=n>$185,000<br><small>381 m</small></td><td class=n>$775,604<br><small>1,599 m</small></td><td class=n>$75,000</td><td class=note>Loewen Blvd ($30,000) not spent</td></tr>
+<tr class=tot><td>2014&ndash;2025</td><td class=n>$1,589,648<br><small>3,278 m</small></td><td class=n>$1,130,000</td><td class=n>$814,044<br><small>1,678 m</small></td><td class=n>$775,604<br><small>1,599 m</small></td><td class=n>$433,790</td><td class=note>2022 not included</td></tr></table><p class="note-line">The gas tax column is federal money, not the levy, so it isn&rsquo;t part of the running total. Metres (small type) are dollars at the City&rsquo;s estimate of $485 a metre.</p></div>
 <p class="meta">Each year links to its schedule. Budgeted is the schedule&rsquo;s &ldquo;Estimated in Financial Plan&rdquo; column; spent is its &ldquo;Actual&rdquo; column. Projects spent on: 2014 and 2016, the Neighbourhood Sidewalk Program; 2017, Clearwater Avenue; 2018, Brighton Lane and Parkhill Crescent; 2025, Parkland Drive and Park Road West (including drainage).</p>
 </section>
 
