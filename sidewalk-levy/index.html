@@ -54,6 +54,16 @@
 
   .pending { border: 1px dashed var(--context-bar, #c9922e); background: var(--context-bg, #fbf0d9); border-radius: 6px; padding: 0.5rem 0.8rem; margin: 0.6rem 0 1rem; font-size: 0.95em; }
 
+  .gap-row { margin: 0.6rem 0 0.9rem; break-inside: avoid; }
+  .gap-bar { display: flex; gap: 2px; height: 18px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--rule, #ddd) 55%, transparent); }
+  .gap-fill { height: 100%; }
+  .gap-fill.have, .sw.have { background: var(--good-fg, #1f6b35); }
+  .gap-fill.avail, .sw.avail { background: var(--s1); }
+  .gap-fill.gap, .sw.gap { background: var(--gap-fg, #9a2e25); }
+  .gap-text { font-size: 0.9em; margin: 0.25rem 0 0; }
+
+  .disclaimer { font-size: 0.9em; color: var(--muted, #555); border-left: 3px solid var(--rule, #ccc); padding: 0.2rem 0 0.2rem 0.7rem; margin: 0.4rem 0 1rem; }
+
   .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:1rem 0; }
   .tile { background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:.6rem .8rem; }
   .tile b { display:block; font-family:var(--font-head); font-size:1.7rem; line-height:1.15; }
@@ -109,6 +119,8 @@
 
 <p class="pending"><strong>Waiting on 2022.</strong> The 2022 reserve transfer schedule was attached to council&rsquo;s May 16, 2023 minutes (resolution R23-102), and that meeting package isn&rsquo;t published online. We are waiting on it; this report will be updated when it is available. Until then, 2022 is left out of every total.</p>
 
+<p class="disclaimer"><strong>About this information.</strong> Much of it isn&rsquo;t published in one place, and some isn&rsquo;t online at all: the 2014&ndash;2021 reserve schedules come from council minutes the City released to a resident under a records request, and the frontage, levy and sidewalk-length figures were calculated for this report. Every figure was compiled independently from the City&rsquo;s own documents and checked against the source pages linked here; estimates are labelled as estimates. This is not an official City figure. If the City or anyone else can clarify or correct anything, we welcome it and will update the report: <a href="mailto:steinbachcitycouncilreporting@gmail.com">steinbachcitycouncilreporting@gmail.com</a>.</p>
+
 <section class="callout">
   <h2>Short answer</h2>
   <ul>
@@ -116,6 +128,7 @@
     <li><strong>2019 to 2024: far less was spent than collected.</strong> Not counting 2022, $886,185 was collected, enough for about 1,827 m of sidewalk, while the City&rsquo;s year-end reserve reports show $310,000 spent from the levy&rsquo;s reserve, all on one pathway in 2021, and nothing on sidewalks (the 2020 page is missing). Sidewalk projects budgeted in 2021, 2023 and 2024 show no spending.</li>
     <li><strong>2022 is the missing piece.</strong> That year&rsquo;s reserve report isn&rsquo;t available, but council&rsquo;s <a href="https://www.youtube.com/watch?v=fLFkD0iJU78&t=3665s">2022 capital works contract</a> included sidewalks on Brandt Street, McKenzie Avenue and part of Wyndham Estates. Spending from the levy&rsquo;s reserve resumed in 2025 ($185,000).</li>
     <li><strong>What the photos show.</strong> Every street the records say got sidewalk money and that we photographed has a new sidewalk. Four of six new streets where homes paid the fee had no sidewalk in June 2025.</li>
+    <li><strong>The gap in new neighbourhoods.</strong> The levy pays for only part of the sidewalk new streets need. If every street in the levy-era subdivisions got a sidewalk on one side, about 10,200 m (roughly $4.95 million) would be left for the City to fund, about three times the Active Transportation Plan&rsquo;s whole priority sidewalk list (see <a href="#gap">the gap</a>).</li>
     <li><strong>Not counted:</strong> about $433,790 of sidewalks paid with federal gas tax money, which is not the levy.</li>
     <li><strong>The by-laws allow it.</strong> The sidewalk fee goes into a pooled reserve that may be spent on a list of growth projects, sidewalks among them. Nothing here shows wrongdoing. The question is whether the fee does what council was told it would.</li>
   </ul>
@@ -256,6 +269,27 @@
 <p>In plain terms: for sidewalk on one side, the City needs to roughly <strong>match</strong> the levy (more on wide and corner lots); for sidewalks on both sides, it needs to put in <strong>two to four times</strong> the levy. Across the 1,300 lots (1,433 homes, 398 lots still vacant) in 232 subdivisions on survey plans numbered 56,000 or higher, the measured street frontage is 25,586 m. A sidewalk on one side of each street would be about 12,793 m; the estimated levy on these lots pays for about 4,866 m. Sidewalk is mapped in front of 2,007 m of that frontage (8%), though both sidewalk maps are incomplete.</p>
 <p class="note-line">How: lots are residential parcels on plans numbered 56,000 or higher (plan numbers are issued in sequence; new-home permits date them, and this cut-off makes the estimated fees roughly match what the City recorded collecting). Frontage is measured from the City&rsquo;s parcel shapes where a street centreline runs parallel 4&ndash;20 m away; single-family lots measure a median 13 m, matching the City&rsquo;s own frontage field (39.5 ft, about 12 m). One side of a street needs half the frontage, because lots on both sides share it. The per-lot levy is an estimate from the fee schedule, not a record of payment, and the lot list overestimates actual collections (mostly vacant lots whose fee may be due at the building permit), so the ratios, not the totals, are the finding.</p>
 <p>Check it yourself: <a href="data/sidewalk-levy-data.xlsx">the workbook (Excel)</a> has every step with formulas, and the cost per metre in one cell you can change; <a href="data/developments.csv">developments.csv</a> has one row per subdivision and <a href="data/levy_lots.csv">levy_lots.csv</a> one row per lot.</p>
+</section>
+
+<section id="gap">
+<h2>How far behind? The gap in new neighbourhoods</h2>
+<p>This is the sidewalk the 232 levy-era subdivisions (1,300 lots) would need, set against what is already there and what the unspent levy money could still build. The Active Transportation Plan says the City &ldquo;anticipates the addition of sidewalks in much of the new development areas&rdquo; and carries its share in the long-term capital plan (<a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=15">page 9</a>).</p>
+<p class="prog-legend"><span class="sw have"></span>Already mapped in front of these lots<span class="sw avail"></span>Levy money still available could build<span class="sw gap"></span>Left for the City to fund</p>
+<div class="gap-row">
+  <p class="prog-label"><strong>Sidewalk on one side of every street</strong>: 12,793 m needed ($6,204,605)</p>
+  <div class="gap-bar" role="img" aria-label="one side of every street: 2,007 m mapped, 579 m could be built with levy money still available, 10,207 m gap">
+    <div class="gap-fill have" style="width:15.69%"></div><div class="gap-fill avail" style="width:4.52%"></div><div class="gap-fill gap" style="width:79.79%"></div>
+  </div>
+  <p class="gap-text">2,007 m already mapped (16%) &middot; 579 m the unspent levy could build (5%) &middot; <strong>10,207 m left for the City to fund (80%), about $4,950,606</strong></p>
+</div><div class="gap-row">
+  <p class="prog-label"><strong>Sidewalk on both sides of every street</strong>: 25,586 m needed ($12,409,210)</p>
+  <div class="gap-bar" role="img" aria-label="both sides of every street: 2,007 m mapped, 579 m could be built with levy money still available, 23,000 m gap">
+    <div class="gap-fill have" style="width:7.84%"></div><div class="gap-fill avail" style="width:2.26%"></div><div class="gap-fill gap" style="width:89.89%"></div>
+  </div>
+  <p class="gap-text">2,007 m already mapped (8%) &middot; 579 m the unspent levy could build (2%) &middot; <strong>23,000 m left for the City to fund (90%), about $11,155,211</strong></p>
+</div>
+<p><strong>For scale:</strong> the one-side gap, about 10,207 m or $5.0 million, is about 3 times the plan&rsquo;s entire list of priority sidewalk extensions (3,280 m, $1.59 million, <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=39">Table 7</a>), and those priority extensions are mostly outside these new subdivisions. The levy itself collected about the same amount, $1.59 million, from 2014 to 2025.</p>
+<p class="note-line">These are upper estimates. Both sidewalk maps miss some sidewalks, so &ldquo;already mapped&rdquo; is a minimum, and not every local street is meant to get a sidewalk (the City&rsquo;s standard calls for both sides on collector streets and one or both sides on local streets that meet its warrants). The 2022 figures aren&rsquo;t included.</p>
 </section>
 
 <section>
