@@ -103,6 +103,9 @@
   .leaflet-bar a { background:var(--surface); color:var(--text); border-bottom-color:var(--rule); }
   .leaflet-control-attribution { background:color-mix(in srgb, var(--surface) 85%, transparent) !important; color:var(--muted); }
   .leaflet-control-attribution a { color:var(--accent); }
+  .road-legend .ln { display:inline-block; width:1.6rem; height:0; border-top:4px solid #7b4fd0; vertical-align:middle; margin-right:.4rem; }
+  .road-legend .ln.dash { border-top-style:dashed; }
+  .road-legend .ln.hwy { border-top-color:#8a8a8a; border-top-width:5px; }
   .map-legend { list-style:none; padding:0; margin:.5rem 0 0; display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; font-size:.9rem; }
   .dot { display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-right:.4rem; vertical-align:-1px; border:2px solid var(--surface); box-shadow:0 0 0 1px var(--rule); }
   .levy-chart .grid { stroke:var(--rule); stroke-width:1; }
@@ -266,6 +269,8 @@
 <p>Each pin is a street photographed from Google Earth&rsquo;s historical imagery, the same top-down view before and after (north up, about 350 m wide, each photo stamped with its imagery date). Streets A1&ndash;A10 are ones the City&rsquo;s records say got sidewalk money; B1&ndash;B6 are new streets where homes paid the fee. Click a pin to see both photos.</p>
 <div id="levy-map" role="region" aria-label="Map of the 16 streets checked"><p class="map-fallback">The map needs JavaScript and an internet connection. The same streets and photos are in the table and pictures further down.</p></div>
 <ul class="map-legend"><li><span class="dot" style="background:var(--good-fg)"></span>Money spent, sidewalk built (4)</li><li><span class="dot" style="background:var(--part-fg)"></span>Money budgeted, nothing built (1)</li><li><span class="dot" style="background:var(--gap-fg)"></span>New homes, no sidewalk yet (4)</li><li><span class="dot" style="background:var(--ok-fg)"></span>Other: built later, elsewhere on the street, or to confirm (7)</li></ul>
+<ul class="map-legend road-legend"><li><span class="ln"></span>Collector or arterial street: the City&rsquo;s standard calls for sidewalks on <strong>both sides</strong></li><li><span class="ln dash"></span>Future collector (planned)</li><li><span class="ln hwy"></span>Provincial highway</li></ul>
+<p class="meta">Every other street is a <strong>local</strong> street: it gets a sidewalk on one side or both only if it meets one of the City&rsquo;s warrants (busy land uses such as schools, shops or apartments; a pedestrian safety problem; or the need for continuity or a safe route to school). Street classes are traced from the City&rsquo;s <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/jnro2wks/by-law_2244_official_city_plan.pdf#page=43">Official Community Plan, Reference Map 1: Road Classification</a> (By-law 2244, May 2025) and placed on the map by matching its lines to the City&rsquo;s street centrelines; the standard is the City&rsquo;s Standard Design and Construction Specifications, sections D.3-13 and D.3-14, as quoted in the <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=11">Active Transportation Plan, p. 5</a>. Use the box on the map to turn the street classes off.</p>
 <div class="tablewrap"><table class="levy">
 <tr><th>Street</th><th>Photos</th><th>What the photos show</th><th>What the records say</th></tr>
 <tr><td><span class="dot" style="background:var(--good-fg)"></span>A1 Clearwater Avenue</td><td>2015-08 &rarr; 2018-07</td><td>A sidewalk appears on the north side. Clearwater is a local street, where the City&rsquo;s standard calls for a sidewalk on one side or both.</td><td>Reserve paid $100,498 for a Clearwater Avenue sidewalk in 2017.</td></tr>
@@ -442,6 +447,7 @@
   <li><strong>Sidewalk cost:</strong> <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=39">Active Transportation Plan (2025), Table 7</a>: $1,590,000 for 3,280 m.</li>
   <li><strong>2022 and 2026 capital works:</strong> <a href="https://www.youtube.com/watch?v=fLFkD0iJU78&t=3665s">March 1, 2022</a> (R22-053) and <a href="https://www.youtube.com/watch?v=XwxedJNc21w&t=388s">March 3, 2026</a> (R26-049) meeting videos.</li>
   <li><strong>Photos:</strong> Google Earth Pro historical imagery (&copy; Google and its imagery providers), captured December 2026. Each photo is stamped with the imagery date shown in Google Earth.</li>
+  <li><strong>Street classes:</strong> <a href="data/road_classification.geojson">road_classification.geojson</a>, traced from the City&rsquo;s Official Community Plan (By-law 2244) Reference Map 1 and matched to the City&rsquo;s public street centrelines (about 72% of the traced line lies within 15 m of a City centreline; the rest is mostly highway and rural road the City&rsquo;s layer leaves out).</li>
   <li><strong>Map:</strong> background &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; map library <a href="https://leafletjs.com/">Leaflet</a>. Pins are placed at the middle of each street.</li>
   <li><strong>Building permits:</strong> monthly lists attached to council minutes, 2017 to 2024 (partial).</li>
   <li>Related reports: <a href="../new-neighbourhood-services/">New neighbourhoods</a>; <a href="../taxes-spending/">Taxes, spending and priorities</a>; <a href="../open-resolutions/">Open resolutions tracker</a>.</li>
@@ -473,6 +479,19 @@
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   el.classList.toggle('dark-tiles', dark());
+  var ROADCOL = { 'Collector': '#7b4fd0', 'Arterial': '#7b4fd0', 'Future collector': '#7b4fd0', 'Highway': '#8a8a8a' };
+  var roads = L.layerGroup().addTo(map);
+  L.control.layers(null, { 'Street classes (City plan)': roads }, { collapsed: false, position: 'topright' }).addTo(map);
+  fetch('data/road_classification.geojson').then(function (r) { return r.json(); }).then(function (gj) {
+    L.geoJSON(gj, {
+      style: function (f) { var c = f.properties['class']; return { color: ROADCOL[c], weight: c === 'Highway' ? 5 : 4, opacity: 0.8, dashArray: c === 'Future collector' ? '6 6' : null }; },
+      onEachFeature: function (f, l) {
+        var c = f.properties['class'];
+        l.bindTooltip(c === 'Highway' ? 'Provincial highway' : c + ' street: the City&rsquo;s standard calls for sidewalks on both sides' + (c === 'Future collector' ? ' (planned)' : ''), { sticky: true });
+      }
+    }).addTo(roads);
+    markers.forEach(function (m) { m.bringToFront(); });
+  }).catch(function () {});
   var markers = [];
   SITES.forEach(function (s) {
     var m = L.circleMarker([s.lat, s.lon], { radius: 9, weight: 2, color: cssVar('--surface'), fillColor: cssVar(COLOR[s.cat]), fillOpacity: 1 }).addTo(map);
