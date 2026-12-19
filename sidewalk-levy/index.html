@@ -106,6 +106,9 @@
   .road-legend .ln { display:inline-block; width:1.6rem; height:0; border-top:4px solid #7b4fd0; vertical-align:middle; margin-right:.4rem; }
   .road-legend .ln.dash { border-top-style:dashed; }
   .road-legend .ln.hwy { border-top-color:#8a8a8a; border-top-width:5px; }
+  details.more { margin: .6rem 0 1rem; border: 1px solid var(--rule); border-radius: 8px; padding: .5rem .8rem; }
+  details.more > summary { cursor: pointer; font-weight: 600; }
+  details.more[open] > summary { margin-bottom: .5rem; }
   .map-legend { list-style:none; padding:0; margin:.5rem 0 0; display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; font-size:.9rem; }
   .dot { display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-right:.4rem; vertical-align:-1px; border:2px solid var(--surface); box-shadow:0 0 0 1px var(--rule); }
   .levy-chart .grid { stroke:var(--rule); stroke-width:1; }
@@ -247,7 +250,7 @@
   <p class="prog-note">Not counted: $373,790 of sidewalks paid from federal gas tax money in these years.</p>
 </div>
 </div>
-<h3>Year by year</h3>
+<details class="more"><summary>Year by year: collected, budgeted and spent, with links to each schedule</summary>
 <div class="tablewrap"><table class=levy><tr><th>Year</th><th class=n>Collected</th><th class=n>Budgeted</th><th class=n>Spent on sidewalks</th><th class=n>Spent on pathways</th><th class=n>Collected but not yet spent on either (running total)</th><th class=n>Gas tax spent on sidewalks (not the levy)</th><th>Note</th></tr><tr><td><a href="sources/reserve-transfers-2014.pdf">2014</a></td><td class=n>$162,258<br><small>335 m</small></td><td class=n>$210,000</td><td class=n>$185,900<br><small>383 m</small></td><td class=n>$0</td><td class=n>&minus;$23,642<br><small>spent more than collected</small></td><td class=n>$50,000</td><td class=note></td></tr>
 <tr><td><a href="sources/reserve-transfers-2015.pdf">2015</a></td><td class=n>$28,394<br><small>59 m</small></td><td class=n>$0</td><td class=n>$0<br><small>0 m</small></td><td class=n>$185,000</td><td class=n>&minus;$180,248<br><small>spent more than collected</small></td><td class=n>$0</td><td class=note></td></tr>
 <tr><td><a href="sources/reserve-transfers-2016.pdf">2016</a></td><td class=n>$82,661<br><small>170 m</small></td><td class=n>$250,000</td><td class=n>$232,647<br><small>480 m</small></td><td class=n>$0</td><td class=n>&minus;$330,234<br><small>spent more than collected</small></td><td class=n>$148,790</td><td class=note></td></tr>
@@ -261,7 +264,7 @@
 <tr><td><a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=15">2024</a></td><td class=n>$196,055<br><small>404 m</small></td><td class=n>$15,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$0</td><td class=n>$125,830<br><small>259 m</small></td><td class=n>$0</td><td class=note>Loewen Blvd budgeted, not spent</td></tr>
 <tr><td><a href="https://events.steinbach.ca/council/Detail/2026-06-16-1930-Regular-Meeting-of-Council/7ffc84e5-c5df-4f02-a649-b4ce0108fbed#page=28">2025</a></td><td class=n>$221,130<br><small>456 m</small></td><td class=n>$215,000</td><td class=n>$185,000<br><small>381 m</small></td><td class=n>$0</td><td class=n>$161,960<br><small>334 m</small></td><td class=n>$75,000</td><td class=note>Loewen Blvd ($30,000) not spent</td></tr>
 <tr class=tot><td>Years with both figures</td><td class=n>$1,471,004<br><small>3,033 m</small></td><td class=n>$1,130,000</td><td class=n>$814,044<br><small>1,678 m</small></td><td class=n>$495,000</td><td class=n>$161,960<br><small>334 m</small></td><td class=n>$373,790</td><td class=note>Not 2020 (spending unknown) or 2022</td></tr></table><p class="note-line">The gas tax column is federal money, not the levy, so it isn&rsquo;t part of the running total. Metres (small type) are dollars at the City&rsquo;s estimate of $485 a metre.</p></div>
-<p class="meta">Each year links to its schedule. Budgeted is the schedule&rsquo;s &ldquo;Estimated in Financial Plan&rdquo; column; spent is its &ldquo;Actual&rdquo; column. Projects spent on: 2014 and 2016, the Neighbourhood Sidewalk Program; 2017, Clearwater Avenue; 2018, Brighton Lane and Parkhill Crescent; 2025, Parkland Drive and Park Road West (including drainage).</p>
+<p class="meta">Each year links to its schedule. Budgeted is the schedule&rsquo;s &ldquo;Estimated in Financial Plan&rdquo; column; spent is its &ldquo;Actual&rdquo; column. Projects spent on: 2014 and 2016, the Neighbourhood Sidewalk Program; 2017, Clearwater Avenue; 2018, Brighton Lane and Parkhill Crescent; 2025, Parkland Drive and Park Road West (including drainage).</p></details>
 </section>
 
 <section class="photos" id="photos">
@@ -271,6 +274,7 @@
 <ul class="map-legend"><li><span class="dot" style="background:var(--good-fg)"></span>Money spent, sidewalk built (4)</li><li><span class="dot" style="background:var(--part-fg)"></span>Money budgeted, nothing built (1)</li><li><span class="dot" style="background:var(--gap-fg)"></span>New homes, no sidewalk yet (4)</li><li><span class="dot" style="background:var(--ok-fg)"></span>Other: built later, elsewhere on the street, or to confirm (7)</li></ul>
 <ul class="map-legend road-legend"><li><span class="ln"></span>Collector or arterial street: the City&rsquo;s standard calls for sidewalks on <strong>both sides</strong></li><li><span class="ln dash"></span>Future collector (planned)</li><li><span class="ln hwy"></span>Provincial highway</li></ul>
 <p class="meta">Every other street is a <strong>local</strong> street: it gets a sidewalk on one side or both only if it meets one of the City&rsquo;s warrants (busy land uses such as schools, shops or apartments; a pedestrian safety problem; or the need for continuity or a safe route to school). Street classes are traced from the City&rsquo;s <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/jnro2wks/by-law_2244_official_city_plan.pdf#page=43">Official Community Plan, Reference Map 1: Road Classification</a> (By-law 2244, May 2025) and placed on the map by matching its lines to the City&rsquo;s street centrelines; the standard is the City&rsquo;s Standard Design and Construction Specifications, sections D.3-13 and D.3-14, as quoted in the <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=11">Active Transportation Plan, p. 5</a>. Use the box on the map to turn the street classes off.</p>
+<details class="more"><summary>All 16 streets: what the photos show and what the records say</summary>
 <div class="tablewrap"><table class="levy">
 <tr><th>Street</th><th>Photos</th><th>What the photos show</th><th>What the records say</th></tr>
 <tr><td><span class="dot" style="background:var(--good-fg)"></span>A1 Clearwater Avenue</td><td>2015-08 &rarr; 2018-07</td><td>A sidewalk appears on the north side. Clearwater is a local street, where the City&rsquo;s standard calls for a sidewalk on one side or both.</td><td>Reserve paid $100,498 for a Clearwater Avenue sidewalk in 2017.</td></tr>
@@ -289,7 +293,7 @@
 <tr><td><span class="dot" style="background:var(--ok-fg)"></span>B4 Wyndham Estate Drive</td><td>2015-08 &rarr; 2025-06</td><td>Built out. A sidewalk appears on the south side of the western part only (the City&rsquo;s 2022 &ldquo;Ashford Lane Sidewalk&rdquo; line ends at the crosswalk); east of the intersection there is none in June 2025.</td><td>Part of Wyndham Estates got sidewalks in the 2022 capital works; 320 m more on Wyndham Estate Drive were contracted in 2026.</td></tr>
 <tr><td><span class="dot" style="background:var(--gap-fg)"></span>B5 Imperial Crescent</td><td>2020-06 &rarr; 2025-06</td><td>Roads being built in 2020; by 2025 a built-out crescent with no sidewalks.</td><td>New-home permits found from 2021.</td></tr>
 <tr><td><span class="dot" style="background:var(--gap-fg)"></span>B6 York Crescent</td><td>2020-06 &rarr; 2025-06</td><td>Field in 2020; by 2025 a built-out crescent with no sidewalks.</td><td>New-home permits found from 2022.</td></tr>
-</table></div>
+</table></div></details>
 <p><strong>Reading it:</strong> where the records show sidewalk spending, a sidewalk shows up in the photos, so the money that was spent built what it was meant to. On four of the six new streets checked, homes have been built and paid the fee and there is still no sidewalk. Three of those are crescents, and a councillor said in <a href="https://www.youtube.com/watch?v=tfWM0QFa9YQ&t=1053s">December 2025</a> that it&rsquo;s &ldquo;very common for bays and crescents, et cetera, not to have sidewalks in them.&rdquo; If those streets will never get a sidewalk, it isn&rsquo;t clear which sidewalks their fees are for.</p>
 
 <h3>Metres built, measured</h3>
