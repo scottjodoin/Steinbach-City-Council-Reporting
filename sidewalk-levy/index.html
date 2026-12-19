@@ -85,6 +85,13 @@
 
   ol.gaps { margin: 0.4rem 0 1rem 1.2rem; padding: 0; } ol.gaps li { margin: 0.45rem 0; }
 
+  ol.story { margin: .4rem 0 .6rem 1.2rem; padding: 0; } ol.story > li { margin: .45rem 0; } ol.story ul { margin: .3rem 0 .2rem 1rem; }
+  .deal { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.4rem; margin: .8rem 0 1rem; }
+  .deal-col { display: flex; flex-direction: column; }
+  .deal-col h4 { margin: 0 0 .4rem; font-size: 1em; }
+  .deal .flow-gap { margin-top: .4rem; }
+  @media (max-width: 560px) { .deal { grid-template-columns: 1fr; } }
+
   .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:1rem 0; }
   .tile { background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:.6rem .8rem; }
   .tile b { display:block; font-family:var(--font-head); font-size:1.7rem; line-height:1.15; }
@@ -140,8 +147,8 @@
 <header class="page">
   <p class="eyebrow">Steinbach City Council &middot; 2014 &ndash; 2025 &middot; Sidewalks</p>
   <h1>Is Steinbach using its sidewalk levy?</h1>
-  <p class="lede">Every new home in Steinbach pays a sidewalk fee as part of its development fees. How much has that fee brought in since 2014, how much has the City spent on sidewalks, and what do dated aerial photos of the streets show?</p>
-  <p class="meta">Written for residents. From the City&rsquo;s own records and Google Earth historical imagery. Last updated Dec 19, 2026.</p>
+  <p class="lede">In most cities, developers build the sidewalks in a new neighbourhood. In Steinbach, each new home pays a sidewalk fee and the City builds the sidewalks later. Homeowners pay their side of that deal up front. Is the City keeping its side?</p>
+  <p class="meta">Written for residents. From the City&rsquo;s own records, other cities&rsquo; by-laws and Google Earth historical imagery. Last updated Dec 19, 2026.</p>
 </header>
 
 <p class="pending"><strong>Waiting on 2022.</strong> The 2022 reserve transfer schedule was attached to council&rsquo;s May 16, 2023 minutes (resolution R23-102), and that meeting package isn&rsquo;t published online. We are waiting on it; this report will be updated when it is available. Until then, 2022 is left out of every total. 2020&rsquo;s collections are also left out of the balance, because the page showing that year&rsquo;s spending is missing from the City&rsquo;s copy.</p>
@@ -149,43 +156,64 @@
 <p class="disclaimer"><strong>About this information.</strong> Much of it isn&rsquo;t published in one place, and some isn&rsquo;t online at all: the 2014&ndash;2021 reserve schedules come from council minutes the City released to a resident under a records request, and the frontage, levy and sidewalk-length figures were calculated for this report. Every figure was compiled independently from the City&rsquo;s own documents and checked against the source pages linked here; estimates are labelled as estimates. This is not an official City figure. If the City or anyone else can clarify or correct anything, we welcome it and will update the report: <a href="mailto:steinbachcitycouncilreporting@gmail.com">steinbachcitycouncilreporting@gmail.com</a>.</p>
 
 <section class="callout">
-  <h2>Short answer</h2>
-<p><strong>In the years with records, most of the sidewalk levy was spent on sidewalks and pathways, and where sidewalk money was spent, the sidewalks were built. But from 2023 to 2025 collections ran well ahead of sidewalk spending, and the two years missing from the records, 2020 and 2022, could change the balance.</strong></p>
+  <h2>Summary</h2>
+<ol class="story">
+<li><strong>In most prairie cities, the developer builds the sidewalks when it builds the street.</strong> Winnipeg, Brandon, Niverville and the six Saskatchewan and Alberta cities we checked all work this way; the cost is in the lot price, and the sidewalk is there when people move in.</li>
+<li><strong>Steinbach chose a different deal.</strong> Developers aren&rsquo;t required to build sidewalks, which the City Manager called &ldquo;a targeted and specific strategy of the city&rdquo; (<a href="https://www.youtube.com/watch?v=tfWM0QFa9YQ&t=867s">December 2025</a>). Instead every new home pays a sidewalk fee ($1,864 in 2025), and the City builds sidewalks later, once most homes are up, &ldquo;on streets that are appropriate.&rdquo; When council set up the fee in 2016 it was told new neighbourhoods &ldquo;will eventually get new sidewalks and that&#x27;s paid for &hellip; directly from this fee&rdquo; (<a href="https://www.youtube.com/watch?v=axziRgY2AEs&t=552s">video</a>).</li>
+<li><strong>Homeowners&rsquo; side of the deal is fixed and paid up front. The City&rsquo;s side isn&rsquo;t written down.</strong> There is no stated City share of the cost, no published list of streets, no timeline, and no separate balance for the sidewalk money.</li>
+<li><strong>Is the City keeping its side? Three checks.</strong>
 <ul>
-  <li><strong>2014 to 2018: more than kept up.</strong> $814,044 was spent on sidewalks ($629,044) and pathways ($185,000) from the levy&rsquo;s reserve, against $482,333 collected.</li>
-  <li><strong>2019 and 2021:</strong> $371,214 collected and $310,000 spent, all of it on one pathway in 2021. Nothing was spent on sidewalks from the reserve; a $100,000 Brandt Street sidewalk budgeted in 2021 wasn&rsquo;t spent that year and was built in 2022.</li>
-  <li><strong>2023 to 2025: fell behind.</strong> $617,457 collected and $185,000 spent, all on sidewalks in 2025 (30%). A Loewen Boulevard sidewalk was budgeted each year and not built.</li>
-  <li><strong>Still available:</strong> counting only the years with both figures, $1,471,004 was collected and $1,309,044 spent on sidewalks and pathways (89%), leaving about <strong>$161,960</strong> not spent on either, enough for about 334 m of sidewalk ($656,960, about 1,355 m, if pathways aren&rsquo;t counted). The records don&rsquo;t say whether it is still in the reserve or went to other growth projects, as the by-law allows.</li>
-  <li><strong>Spent money became sidewalk.</strong> Every project photographed where sidewalk money was spent shows a new sidewalk, and the measured lengths are at least what the spending should buy.</li>
-  <li><strong>What could change this:</strong> 2022, the year sidewalks were built on Brandt Street, McKenzie Avenue and near Ashford Lane (<a href="https://www.youtube.com/watch?v=fLFkD0iJU78&t=3665s">2022 capital works</a>); if they were paid from the levy&rsquo;s reserve, the balance may be close to zero. Also 2020, whose collections ($118,644) are left out because its spending isn&rsquo;t known. Federal gas tax money spent on sidewalks (about $433,790 found) is not the levy and isn&rsquo;t counted.</li>
-</ul>
-<p>Whether the fee is big enough to pay for sidewalks in new neighbourhoods is a separate question, covered near the end.</p>
+<li><em>The money:</em> until about 2021 most of the fee went to sidewalks and pathways. From 2023 to 2025, $617,457 was collected and $185,000 spent (30%). Counting the years with records, about $161,960 is unspent; the missing 2022 figures could change that.</li>
+<li><em>The streets:</em> where money was spent, sidewalks were built. But four of the six new streets we checked had none in June 2025, and a Loewen Boulevard sidewalk was budgeted three years running and not built.</li>
+<li><em>What residents can see:</em> almost nothing. Because the sidewalk fee shares one reserve with other growth projects, it can be spent on them with no public notice; a reserve of its own would need a public hearing first under <a href="https://web2.gov.mb.ca/laws/statutes/ccsm/m225.php">the Municipal Act, s.168(2)</a>. Brandon and Alberta cities publish yearly levy reports; Steinbach doesn&rsquo;t.</li>
+</ul></li>
+<li><strong>Nothing here shows the City breaking its rules.</strong> But the deal only works if the City keeps its side, and right now nobody outside City Hall can tell whether it does. Publishing the sidewalk balance, a list of streets and a timeline would show it.</li>
+</ol>
 </section>
 
-<section class="spirit">
-<h2>Legal, but is it the spirit of the fee?</h2>
-<p><strong>The City doesn&rsquo;t technically have to spend the sidewalk fee on sidewalks.</strong> Each new home pays a General fee, a Transportation fee and a separate <strong>Sidewalk</strong> fee: for a single-family home $1,460 in 2017 (<a href="sources/by-law-2070.pdf#page=2">By-law 2070</a>), $1,610 in 2021 (<a href="sources/by-law-2127.pdf#page=3">By-law 2127</a>) and $1,864 in 2025, rising to $2,055 in 2027 (<a href="https://www.steinbach.ca/media/5qjly1iq/by-law_2233_development_fees_2024-2027_final.pdf#page=7">By-law 2233</a>); other homes pay less. All of it goes into one Capital Development Reserve Fund that &ldquo;may be used&rdquo; for a list of growth projects, &ldquo;sidewalks and regional pathways&rdquo; among them, and the fees are meant to pay &ldquo;a portion of the cost&rdquo; (<a href="https://www.steinbach.ca/media/5qjly1iq/by-law_2233_development_fees_2024-2027_final.pdf#page=4">By-law 2233, Part 4</a>). Developers aren&rsquo;t required to build sidewalks; the City builds them once most homes are up, about 80% or more, the mayor <a href="https://www.youtube.com/watch?v=rB_B_gCcu0Y&t=816s">said in August 2026</a>. See also <a href="../new-neighbourhood-services/">New neighbourhoods</a>. Nothing in this report shows the City breaking its own rules.</p>
-<p><strong>But it is a sidewalk fee.</strong> When council passed it in <a href="https://www.youtube.com/watch?v=axziRgY2AEs&t=552s">November 2016</a>, it was told the levy &ldquo;means that all new neighborhoods that are constructed in the city will eventually get new sidewalks and that&#x27;s paid for paid for directly from this fee.&rdquo; Homes in new developments pay for sidewalks, so they should get them. In this report&rsquo;s assessment, the City is following the letter of the by-law but not the spirit of the fee:</p>
-<ul>
-  <li><strong>The money is building up.</strong> From 2023 to 2025, $617,457 was collected and $185,000 spent on sidewalks. Counting only the years with both figures, about $161,960 collected by the end of 2025 had not been spent on sidewalks or pathways.</li>
-  <li><strong>New streets are waiting.</strong> Four of the six new streets we checked, where homes paid the fee, had no sidewalk in June 2025. Council has said it is common for crescents and bays not to get sidewalks at all, which would leave those homes paying for sidewalks they may never have.</li>
-  <li><strong>Budgeted, not built.</strong> A Loewen Boulevard sidewalk was budgeted from the reserve three years running (2023 to 2025) and not built.</li>
-  <li><strong>No public accounting.</strong> The City doesn&rsquo;t publish how much of the sidewalk fee is unspent, or which streets it is set aside for.</li>
-</ul>
-<p>The City may answer that sidewalks come after a neighbourhood is mostly built, and that the money is waiting for that. If so, publishing the sidewalk balance and the list of streets it is committed to would show it.</p>
+<section id="deal">
+<h2>The deal: who builds sidewalks in new neighbourhoods</h2>
+<p>Who builds the sidewalk in a new neighbourhood is decided when the land is subdivided. Manitoba&rsquo;s Planning Act lets a council require the developer to build sidewalks as part of the development agreement, or to pay money &ldquo;in lieu of&rdquo; building them (<a href="https://web2.gov.mb.ca/laws/statutes/ccsm/p080.php">s.135 and s.150</a>). Most cities use the first route. Steinbach uses the second.</p>
+<div class="deal" role="img" aria-label="How sidewalks get built in a new neighbourhood: in most cities versus in Steinbach">
+  <div class="deal-col">
+    <h4>Most prairie cities</h4>
+    <div class="flow-box">Developer builds the street <strong>and its sidewalks</strong></div>
+    <div class="flow-arrow">&darr;</div>
+    <div class="flow-box">Buyers pay for them in the lot price</div>
+    <div class="flow-arrow">&darr;</div>
+    <div class="flow-box">Sidewalks are there when people move in; the city takes them over after a warranty period</div>
+  </div>
+  <div class="deal-col">
+    <h4>Steinbach</h4>
+    <div class="flow-box">Developer builds the street, <strong>no sidewalk</strong></div>
+    <div class="flow-arrow">&darr;</div>
+    <div class="flow-box levy-box">Each new home pays a <strong>sidewalk fee</strong> to the City: $1,864 in 2025, set in <a href="https://www.steinbach.ca/media/5qjly1iq/by-law_2233_development_fees_2024-2027_final.pdf#page=7">By-law 2233</a></div>
+    <div class="flow-arrow">&darr;</div>
+    <div class="flow-box">The fee goes into one reserve shared with other growth projects
+      <div class="flow-gap">Not published: how much of it is sidewalk money</div></div>
+    <div class="flow-arrow">&darr;</div>
+    <div class="flow-box city-box">The City builds sidewalks later, after about 80% of homes are up (<a href="https://www.youtube.com/watch?v=rB_B_gCcu0Y&t=816s">mayor, 2026</a>), on the streets it chooses, adding its own share
+      <div class="flow-gap">Not written down: the City&rsquo;s share, the list of streets, or when</div></div>
+  </div>
+</div>
+<p>Steinbach&rsquo;s fee was meant to make that work. When the fee was set up, a councillor said sidewalks in future neighbourhoods were &ldquo;<a href="https://www.youtube.com/watch?v=wtzmxCem9Mw&t=1335s">not an issue because it&rsquo;s now built into the development fees</a>.&rdquo; The by-law itself says only that development fees pay &ldquo;a portion of the cost&rdquo; (<a href="https://www.steinbach.ca/media/5qjly1iq/by-law_2233_development_fees_2024-2027_final.pdf#page=4">Part 4</a>) and that the reserve &ldquo;may be used&rdquo; for a list of growth projects, sidewalks among them. The City&rsquo;s own design standard says which streets need sidewalks: both sides of every <strong>collector</strong> or arterial street, and one or both sides of a <strong>local</strong> street that meets a warrant, such as a school, shops, apartments, a safety problem or a safe route to school (<a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=11">Active Transportation Plan, p. 5</a>). The map below shows which streets are collectors.</p>
+<details class="more"><summary>How other places do it: nine prairie municipalities compared</summary>
+<div class=tablewrap><table class=levy><tr><th>Place</th><th>Who builds the sidewalks in a new subdivision</th><th>Which sides</th><th>How the money is tracked</th><th>Sources</th></tr><tr class=tot><td><strong>Steinbach</strong></td><td>The City, later, after most homes are built; each new home pays a sidewalk fee</td><td>Collectors both sides; local streets only if a warrant is met</td><td>One pooled reserve shared with other growth projects; no sidewalk balance published</td><td></td></tr><tr><td><strong>Winnipeg</strong></td><td>Developer, under the development agreement</td><td>Collectors both sides; local streets only where volume, safety or connectivity call for it</td><td>No growth fee since a court struck it down in 2020</td><td class=note><a href="https://dmis.winnipeg.ca/DownloadCouncilPolicyDocument/9093/9093.pdf#page=13">Policy PD-031, s.10.5</a>, <a href="https://legacy.winnipeg.ca/publicworks/pedestriansCycling/strategiesActionPlan/pdf/strategy_strategic_goals_directions_actions.pdf#page=7">sidewalk standard</a></td></tr><tr><td><strong>Brandon</strong></td><td>Developer builds the neighbourhood&rsquo;s streets and their sidewalks; a city-wide charge pays for arterial and some collector roads</td><td>Collectors both sides; local streets &ldquo;always consider on one side&rdquo; (draft, 2025)</td><td>Six separate reserves; the by-law requires a published annual report</td><td class=note><a href="https://www.brandon.ca/media/2vhp1k1x/development_charges_faq.pdf">development charges FAQ</a>, <a href="https://www.brandon.ca/media/excpgpvq/7175.pdf#page=6">By-law 7175, s.28.1</a>, <a href="https://www.brandon.ca/media/vu5bg4sf/city-of-brandon-draft-mss-for-use-section-6-transportation.pdf#page=19">standards</a></td></tr><tr><td><strong>Niverville</strong></td><td>Developer: sidewalks are &ldquo;an obligation that would be spoken to in the Development Agreement&rdquo;</td><td>One side of the street (mayor, 2019)</td><td>Not found</td><td class=note><a href="https://www.whereyoubelong.ca/images/meetingminutes/2019-meetingminites/01-22-2019-Public-Hearings-x-3.pdf">2019 hearing minutes</a></td></tr><tr><td><strong>Okotoks, AB</strong></td><td>Developer, &ldquo;at the Developer&rsquo;s cost&rdquo;</td><td>Follows Calgary&rsquo;s standards</td><td>Levies kept separately by law; yearly public report with balances and projects</td><td class=note><a href="https://www.okotoks.ca/sites/default/files/2024-09/Infrastructure%20Design%20and%20Construction%20Specifications%202024.pdf#page=9">specifications</a>, <a href="https://www.okotoks.ca/sites/default/files/2026-05/2025%20Off-Site%20Levy%20Annual%20Report.pdf">2025 levy report</a></td></tr><tr><td><strong>Lacombe, AB</strong></td><td>Developer: &ldquo;The Developer shall&hellip; construct and install all Municipal Improvements&rdquo;, sidewalks included</td><td>&ldquo;Normally required along both sides&rdquo; of local and collector streets</td><td>Levies kept separately by law</td><td class=note><a href="https://lacombeca.sharepoint.com/:b:/g/public/ESis3-GWHhFJlJhksOcbX6wBzxpaT_052Hh0Sk-xJp8TpQ?e=WoOAaF">design guidelines</a>, <a href="https://lacombeca.sharepoint.com/:b:/g/public/EZ8hySsEAY5Chumb_sn5c-cBF4I5ADUXrkF5pe2ETdj5Vg?e=K418JO">agreement template</a></td></tr><tr><td><strong>Yorkton, SK</strong></td><td>Developer, under the servicing agreement</td><td>Both sides on collectors; one side on local streets over 240 m; none on short ones or cul-de-sacs</td><td>Levies kept in separate accounts</td><td class=note><a href="https://www.yorkton.ca/media/tboh44vt/engineering-standards.pdf#page=62">design guidelines, Table 6-2</a></td></tr><tr><td><strong>Sylvan Lake, AB</strong></td><td>Developer</td><td>At least one side on local streets; both on collectors</td><td>Levies kept separately by law</td><td class=note><a href="https://www.sylvanlake.ca/public/download/files/310360">design guidelines</a></td></tr><tr><td><strong>Martensville, SK</strong></td><td>Developer: sidewalks are &ldquo;Direct Services&rdquo;, not paid from the charges</td><td>Both sides on local and collector streets</td><td>Charges kept in separate accounts</td><td class=note><a href="https://www.martensville.ca/wp-content/uploads/2026/08/7-2026-Development-Charges-Bylaw.pdf#page=2">Bylaw 7-2026</a></td></tr><tr><td><strong>Swift Current, SK</strong></td><td>Developer, under the servicing agreement</td><td>&ldquo;Unless otherwise approved by the City&hellip; both sides&rdquo;</td><td>Levies kept in separate accounts</td><td class=note><a href="https://swiftcurrent.ca/home/showpublisheddocument/17210/637389785113730000#page=12">street standards</a></td></tr></table></div>
+<p class="note-line">From each municipality&rsquo;s own by-laws, standards and minutes, checked December 2026. Saskatchewan law keeps levy money in accounts &ldquo;separate and apart from other funds&rdquo; (Planning and Development Act, s.174); Alberta law requires each levy to be accounted for separately and reported publicly every year (Municipal Government Act, s.648 and s.648.4).</p>
+</details>
 </section>
 
-<div class="terms-box"><p><strong>Four words used throughout.</strong> Think of the levy&rsquo;s reserve as a savings jar that new homes pay into. Money goes in when it is <em>collected</em>; each year the City plans how much to take out for sidewalks (<em>budgeted</em>); then it takes some out (<em>spent</em>); and you can see the result on the street (<em>built</em>). A sidewalk can be budgeted and never spent, and money can be collected and never budgeted.</p>
+<section id="money">
+<h2>Check 1: Is the sidewalk fee going to sidewalks?</h2>
+<p>If the fee is the homeowners&rsquo; side of the deal, the first check is whether the money goes to sidewalks. The City&rsquo;s yearly reserve schedules, 2014 to 2025, show what was collected, budgeted and spent.</p>
+<details class="more"><summary>Four words used in this section: collected, budgeted, spent, built</summary><div class="terms-box"><p><strong>Four words used throughout.</strong> Think of the levy&rsquo;s reserve as a savings jar that new homes pay into. Money goes in when it is <em>collected</em>; each year the City plans how much to take out for sidewalks (<em>budgeted</em>); then it takes some out (<em>spent</em>); and you can see the result on the street (<em>built</em>). A sidewalk can be budgeted and never spent, and money can be collected and never budgeted.</p>
 <dl class="terms">
 <dt>Collected</dt><dd>Sidewalk fees paid by new homes into the levy&rsquo;s reserve (the Capital Development Reserve).</dd>
 <dt>Budgeted</dt><dd>What the City&rsquo;s financial plan set aside that year for sidewalks from that reserve.</dd>
 <dt>Spent</dt><dd>What actually came out of that reserve for sidewalks.</dd>
 <dt>Built</dt><dd>New sidewalk that shows up in the before-and-after photos.</dd>
 </dl>
-<p class="example">Example, 2021: new homes paid $223,890 into the jar (<em>collected</em>). The City planned $100,000 for a Brandt Street sidewalk (<em>budgeted</em>). Nothing came out of the jar for sidewalks that year (<em>spent</em>: $0). That block of Brandt Street was <em>built</em> the next year, in the 2022 program, and how it was paid for isn&rsquo;t in the records found.</p></div>
-
-<section>
-<h2>Collected, spent and still available</h2>
+<p class="example">Example, 2021: new homes paid $223,890 into the jar (<em>collected</em>). The City planned $100,000 for a Brandt Street sidewalk (<em>budgeted</em>). Nothing came out of the jar for sidewalks that year (<em>spent</em>: $0). That block of Brandt Street was <em>built</em> the next year, in the 2022 program, and how it was paid for isn&rsquo;t in the records found.</p></div></details>
 <div class="ledger">
 <h3>How much levy money should still be available?</h3>
 <table class="ledger-t">
@@ -268,12 +296,19 @@
 </section>
 
 <section class="photos" id="photos">
-<h2>What the photos show: 16 streets, before and after</h2>
-<p>Each pin is a street photographed from Google Earth&rsquo;s historical imagery, the same top-down view before and after (north up, about 350 m wide, each photo stamped with its imagery date). Streets A1&ndash;A10 are ones the City&rsquo;s records say got sidewalk money; B1&ndash;B6 are new streets where homes paid the fee. Click a pin to see both photos.</p>
+<h2>Check 2: Are new neighbourhoods getting sidewalks?</h2>
+<p>Money is only half of it: the deal promises sidewalks. Each pin is a street photographed from Google Earth&rsquo;s historical imagery, the same top-down view before and after (north up, about 350 m wide, each photo stamped with its imagery date). Streets A1&ndash;A10 are ones the City&rsquo;s records say got sidewalk money; B1&ndash;B6 are new streets where homes paid the fee. The purple lines are the collector streets where the City&rsquo;s own standard calls for sidewalks on both sides. Click a pin to see both photos.</p>
 <div id="levy-map" role="region" aria-label="Map of the 16 streets checked"><p class="map-fallback">The map needs JavaScript and an internet connection. The same streets and photos are in the table and pictures further down.</p></div>
 <ul class="map-legend"><li><span class="dot" style="background:var(--good-fg)"></span>Money spent, sidewalk built (4)</li><li><span class="dot" style="background:var(--part-fg)"></span>Money budgeted, nothing built (1)</li><li><span class="dot" style="background:var(--gap-fg)"></span>New homes, no sidewalk yet (4)</li><li><span class="dot" style="background:var(--ok-fg)"></span>Other: built later, elsewhere on the street, or to confirm (7)</li></ul>
 <ul class="map-legend road-legend"><li><span class="ln"></span>Collector or arterial street: the City&rsquo;s standard calls for sidewalks on <strong>both sides</strong></li><li><span class="ln dash"></span>Future collector (planned)</li><li><span class="ln hwy"></span>Provincial highway</li></ul>
 <p class="meta">Every other street is a <strong>local</strong> street: it gets a sidewalk on one side or both only if it meets one of the City&rsquo;s warrants (busy land uses such as schools, shops or apartments; a pedestrian safety problem; or the need for continuity or a safe route to school). Street classes are traced from the City&rsquo;s <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/jnro2wks/by-law_2244_official_city_plan.pdf#page=43">Official Community Plan, Reference Map 1: Road Classification</a> (By-law 2244, May 2025) and placed on the map by matching its lines to the City&rsquo;s street centrelines; the standard is the City&rsquo;s Standard Design and Construction Specifications, sections D.3-13 and D.3-14, as quoted in the <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=11">Active Transportation Plan, p. 5</a>. Use the box on the map to turn the street classes off.</p>
+<p><strong>Reading it:</strong> where the records show sidewalk spending, a sidewalk shows up in the photos, so the money that was spent built what it was meant to. On four of the six new streets checked, homes have been built and paid the fee and there is still no sidewalk. Three of those are crescents, and a councillor said in <a href="https://www.youtube.com/watch?v=tfWM0QFa9YQ&t=1053s">December 2025</a> that it&rsquo;s &ldquo;very common for bays and crescents, et cetera, not to have sidewalks in them.&rdquo; If those streets will never get a sidewalk, it isn&rsquo;t clear which sidewalks their fees are for.</p>
+<figure><div class="pair"><img loading="lazy" src="img/a1-before.jpg?v=7f569f5d" alt="Clearwater Avenue from above, 2015-08-24" width="560" height="324"><img loading="lazy" src="img/a1-after.jpg?v=b1e237b2" alt="Clearwater Avenue from above, 2018-07-01" width="560" height="324"></div><figcaption><b>A1 Clearwater Avenue</b>, 2015-08-24 (left) and 2018-07-01 (right). A sidewalk appears on the north side. Clearwater is a local street, where the City&rsquo;s standard calls for a sidewalk on one side or both.</figcaption></figure>
+<figure><div class="pair"><img loading="lazy" src="img/a2-before.jpg?v=02f84e8c" alt="Lyndhurst Gate from above, 2017-06-02" width="560" height="324"><img loading="lazy" src="img/a2-after.jpg?v=07e8a635" alt="Lyndhurst Gate from above, 2019-07-06" width="560" height="324"></div><figcaption><b>A2 Lyndhurst Gate</b>, 2017-06-02 (left) and 2019-07-06 (right). A sidewalk appears on the south side, with a marked crosswalk.</figcaption></figure>
+<figure><div class="pair"><img loading="lazy" src="img/a4-before.jpg?v=452265b0" alt="Parkhill Crescent from above, 2017-06-02" width="560" height="324"><img loading="lazy" src="img/a4-after.jpg?v=921d1520" alt="Parkhill Crescent from above, 2019-07-06" width="560" height="324"></div><figcaption><b>A4 Parkhill Crescent</b>, 2017-06-02 (left) and 2019-07-06 (right). A walkway appears, linking the crescent to the north-east, with a marked crossing.</figcaption></figure>
+<figure><div class="pair"><img loading="lazy" src="img/a8-before.jpg?v=3df75529" alt="Loewen Boulevard from above, 2022-08-25" width="560" height="324"><img loading="lazy" src="img/a8-after.jpg?v=52d2de11" alt="Loewen Boulevard from above, 2025-06-23" width="560" height="324"></div><figcaption><b>A8 Loewen Boulevard</b>, 2022-08-25 (left) and 2025-06-23 (right). No change at the block photographed: still no sidewalk on the south side.</figcaption></figure>
+<figure><div class="pair"><img loading="lazy" src="img/b1-before.jpg?v=2f200aae" alt="Crescentwood Drive from above, 2015-08-24" width="560" height="324"><img loading="lazy" src="img/b1-after.jpg?v=7edb6998" alt="Crescentwood Drive from above, 2025-06-23" width="560" height="324"></div><figcaption><b>B1 Crescentwood Drive</b>, 2015-08-24 (left) and 2025-06-23 (right). Farm field in 2015; by 2025 a built-out street with no sidewalk on either side.</figcaption></figure>
+<figure><div class="pair"><img loading="lazy" src="img/b2-before.jpg?v=3286d3b5" alt="Malibu Drive from above, 2020-06-28" width="560" height="324"><img loading="lazy" src="img/b2-after.jpg?v=e3118d3d" alt="Malibu Drive from above, 2025-06-23" width="560" height="324"></div><figcaption><b>B2 Malibu Drive</b>, 2020-06-28 (left) and 2025-06-23 (right). Field in 2020; by 2025 a built-out street with no sidewalks.</figcaption></figure>
 <details class="more"><summary>All 16 streets: what the photos show and what the records say</summary>
 <div class="tablewrap"><table class="levy">
 <tr><th>Street</th><th>Photos</th><th>What the photos show</th><th>What the records say</th></tr>
@@ -294,45 +329,31 @@
 <tr><td><span class="dot" style="background:var(--gap-fg)"></span>B5 Imperial Crescent</td><td>2020-06 &rarr; 2025-06</td><td>Roads being built in 2020; by 2025 a built-out crescent with no sidewalks.</td><td>New-home permits found from 2021.</td></tr>
 <tr><td><span class="dot" style="background:var(--gap-fg)"></span>B6 York Crescent</td><td>2020-06 &rarr; 2025-06</td><td>Field in 2020; by 2025 a built-out crescent with no sidewalks.</td><td>New-home permits found from 2022.</td></tr>
 </table></div></details>
-<p><strong>Reading it:</strong> where the records show sidewalk spending, a sidewalk shows up in the photos, so the money that was spent built what it was meant to. On four of the six new streets checked, homes have been built and paid the fee and there is still no sidewalk. Three of those are crescents, and a councillor said in <a href="https://www.youtube.com/watch?v=tfWM0QFa9YQ&t=1053s">December 2025</a> that it&rsquo;s &ldquo;very common for bays and crescents, et cetera, not to have sidewalks in them.&rdquo; If those streets will never get a sidewalk, it isn&rsquo;t clear which sidewalks their fees are for.</p>
+<details class="more"><summary>Metres built: measured lengths, and a check against the City&rsquo;s own records</summary>
 
-<h3>Metres built, measured</h3>
 <p>For the four projects where money was spent and the photos show a new sidewalk, the new sidewalk was measured along the City&rsquo;s sidewalk map and OpenStreetMap on the side where it appears: inside the photographed area, then along the whole side of the street; the true length is between the two. &ldquo;Should buy&rdquo; divides the spending by $485 a metre.</p>
 <div class="tablewrap"><table class=levy><tr><th>Project (money spent)</th><th class=n>Spent (all sources)</th><th class=n>From the levy&rsquo;s reserve</th><th class=n>Should buy at $485/m</th><th class=n>Measured in the photo (minimum)</th><th class=n>Measured, whole side (maximum)</th><th>Built vs expected</th></tr><tr><td>Clearwater Avenue, north side (2017)</td><td class=n>$100,498</td><td class=n>$100,498</td><td class=n>207 m</td><td class=n>251 m</td><td class=n>518 m</td><td>more than expected</td></tr><tr><td>Lyndhurst Gate, south side (2018)</td><td class=n>$25,000</td><td class=n>$0</td><td class=n>52 m</td><td class=n>201 m</td><td class=n>217 m</td><td>more than expected</td></tr><tr><td>Brighton Lane, west side (2018)</td><td class=n>$45,000</td><td class=n>$20,000</td><td class=n>93 m</td><td class=n>187 m</td><td class=n>491 m</td><td>more than expected</td></tr><tr><td>Parkhill Crescent walkway (2018)</td><td class=n>$90,000</td><td class=n>$90,000</td><td class=n>186 m</td><td class=n>168 m</td><td class=n>168 m</td><td>less than expected</td></tr><tr class=tot><td>Total</td><td class=n>$260,498</td><td class=n>$210,498</td><td class=n>537 m</td><td class=n>807 m</td><td class=n>1,394 m</td><td>more than expected</td></tr></table></div>
 <p class="meta">The photographed area is about 404 m by 211 m (estimated from Google Earth&rsquo;s 350 m view distance), so the &ldquo;in the photo&rdquo; figure is a minimum. The City&rsquo;s asset records or the tender quantities would give exact lengths.</p>
 <p>A check from the City&rsquo;s own records: applying for a grant in 2017, council described the Clearwater Avenue project as &ldquo;500 meters of new sidewalk along Clearwater Avenue in the Poplar Estates II neighborhood between South Park Drive and Biscayne Drive. Total estimated cost of the project is $185,000.00&rdquo; (<a href="sources/minutes-2017-02-07.pdf">minutes, February 7, 2017, R17-025</a>). That matches the 518 m measured along the whole north side, and works out to about $370 a metre in 2017.</p>
-<figure><div class="pair"><img loading="lazy" src="img/a1-before.jpg?v=7f569f5d" alt="Clearwater Avenue from above, 2015-08-24" width="560" height="324"><img loading="lazy" src="img/a1-after.jpg?v=b1e237b2" alt="Clearwater Avenue from above, 2018-07-01" width="560" height="324"></div><figcaption><b>A1 Clearwater Avenue</b>, 2015-08-24 (left) and 2018-07-01 (right). A sidewalk appears on the north side. Clearwater is a local street, where the City&rsquo;s standard calls for a sidewalk on one side or both.</figcaption></figure>
-<figure><div class="pair"><img loading="lazy" src="img/a2-before.jpg?v=02f84e8c" alt="Lyndhurst Gate from above, 2017-06-02" width="560" height="324"><img loading="lazy" src="img/a2-after.jpg?v=07e8a635" alt="Lyndhurst Gate from above, 2019-07-06" width="560" height="324"></div><figcaption><b>A2 Lyndhurst Gate</b>, 2017-06-02 (left) and 2019-07-06 (right). A sidewalk appears on the south side, with a marked crosswalk.</figcaption></figure>
-<figure><div class="pair"><img loading="lazy" src="img/a4-before.jpg?v=452265b0" alt="Parkhill Crescent from above, 2017-06-02" width="560" height="324"><img loading="lazy" src="img/a4-after.jpg?v=921d1520" alt="Parkhill Crescent from above, 2019-07-06" width="560" height="324"></div><figcaption><b>A4 Parkhill Crescent</b>, 2017-06-02 (left) and 2019-07-06 (right). A walkway appears, linking the crescent to the north-east, with a marked crossing.</figcaption></figure>
-<figure><div class="pair"><img loading="lazy" src="img/a8-before.jpg?v=3df75529" alt="Loewen Boulevard from above, 2022-08-25" width="560" height="324"><img loading="lazy" src="img/a8-after.jpg?v=52d2de11" alt="Loewen Boulevard from above, 2025-06-23" width="560" height="324"></div><figcaption><b>A8 Loewen Boulevard</b>, 2022-08-25 (left) and 2025-06-23 (right). No change at the block photographed: still no sidewalk on the south side.</figcaption></figure>
-<figure><div class="pair"><img loading="lazy" src="img/b1-before.jpg?v=2f200aae" alt="Crescentwood Drive from above, 2015-08-24" width="560" height="324"><img loading="lazy" src="img/b1-after.jpg?v=7edb6998" alt="Crescentwood Drive from above, 2025-06-23" width="560" height="324"></div><figcaption><b>B1 Crescentwood Drive</b>, 2015-08-24 (left) and 2025-06-23 (right). Farm field in 2015; by 2025 a built-out street with no sidewalk on either side.</figcaption></figure>
-<figure><div class="pair"><img loading="lazy" src="img/b2-before.jpg?v=3286d3b5" alt="Malibu Drive from above, 2020-06-28" width="560" height="324"><img loading="lazy" src="img/b2-after.jpg?v=e3118d3d" alt="Malibu Drive from above, 2025-06-23" width="560" height="324"></div><figcaption><b>B2 Malibu Drive</b>, 2020-06-28 (left) and 2025-06-23 (right). Field in 2020; by 2025 a built-out street with no sidewalks.</figcaption></figure>
+</details>
 </section>
 
-<section>
-<h2>What else the records show</h2>
-<ul>
-  <li><strong>The reserve is large.</strong> The Capital Development Reserve Fund held about <strong>$9.0 million</strong> from January to April 2025 (<a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=170">monthly reserve balance sheet, June 17, 2025 council package</a>).</li>
-  <li><strong>The restricted balance went to zero in 2024.</strong> The City&rsquo;s audited statements hold externally restricted money as deferred revenue until it is spent on its purpose. &ldquo;Capital development&rdquo; deferred revenue was <strong>$2,993,716</strong> at the end of 2023 and <strong>$0</strong> at the end of 2024 (<a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=35">2024 statements, note 7</a>). The statements don&rsquo;t say whether that money was spent or reclassified.</li>
-</ul>
-</section>
-
-<section>
-<h2>Gaps in the process</h2>
+<section id="see">
+<h2>Check 3: Can residents see whether the City is keeping its side?</h2>
 <p>None of these breaks a rule. They are places where the process leaves no way for residents, or council, to check that the sidewalk fee is doing what it was set up to do.</p>
 <ol class="gaps">
   <li><strong>The developer&rsquo;s share is fixed; the City&rsquo;s isn&rsquo;t.</strong> The by-laws set the sidewalk fee to the dollar for each new home and collect it up front (<a href="https://www.steinbach.ca/media/5qjly1iq/by-law_2233_development_fees_2024-2027_final.pdf#page=7">By-law 2233, Schedule B</a>). They say the fees pay &ldquo;a portion of the cost&rdquo; (<a href="https://www.steinbach.ca/media/5qjly1iq/by-law_2233_development_fees_2024-2027_final.pdf#page=4">Part 4</a>), but nothing we found sets the City&rsquo;s portion: no percentage, no budget rule, no timeline. The City used to have one. In <a href="https://www.youtube.com/watch?v=wtzmxCem9Mw&t=1210s">October 2016</a>, City Manager Troy Warkentin described the older formula for sidewalks: half paid by the benefiting property owners and half by the City at large, and council asked for &ldquo;a report of project information, including potential costs (e.g. Local Improvement, 50/50 funding model)&rdquo; (<a href="sources/minutes-2016-10-04.pdf">minutes, R16-190</a>). In the same discussion a councillor said that for <a href="https://www.youtube.com/watch?v=wtzmxCem9Mw&t=1335s">future neighbourhoods</a> sidewalks were &ldquo;not an issue because it&rsquo;s now built into the development fees.&rdquo; The fee by-laws that followed don&rsquo;t say what the City adds.</li>
-  <li><strong>The sidewalk fee loses its label when it is deposited.</strong> It is listed separately on the fee schedule, then goes into the pooled Capital Development Reserve Fund with the other fees (<a href="https://www.steinbach.ca/media/5qjly1iq/by-law_2233_development_fees_2024-2027_final.pdf#page=3">By-law 2233, section 2.4</a>). The City publishes the fund&rsquo;s total (about $9.0 million in early 2025, <a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=170">monthly reserve statement</a>) but not how much of it is sidewalk money.</li>
+  <li><strong>The sidewalk fee loses its label when it is deposited.</strong> It is listed separately on the fee schedule, then goes into the pooled Capital Development Reserve Fund with the other fees (<a href="https://www.steinbach.ca/media/5qjly1iq/by-law_2233_development_fees_2024-2027_final.pdf#page=3">By-law 2233, section 2.4</a>). The City publishes the fund&rsquo;s total (about $9.0 million in early 2025, <a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=170">monthly reserve statement</a>) but not how much of it is sidewalk money. This matters: under the <a href="https://web2.gov.mb.ca/laws/statutes/ccsm/m225.php">Municipal Act, s.168(2)</a>, money in a reserve set up for one specific purpose can be spent on something else only after council &ldquo;gives public notice, and holds a public hearing.&rdquo; Because the sidewalk fee shares a reserve with other growth projects, it can go to them without either. Brandon keeps six separate reserves and must publish a yearly report on them; Alberta and Saskatchewan law require levy money to be kept in separate accounts.</li>
   <li><strong>No published list or schedule.</strong> Nothing published says which streets the collected fees are for, in what order, or when. The timing rule residents hear, that sidewalks come once about 80% of homes are built, comes from the <a href="https://www.youtube.com/watch?v=rB_B_gCcu0Y&t=816s">mayor in August 2026</a>; we didn&rsquo;t find it in a by-law or written policy.</li>
   <li><strong>Homes on streets that may never get a sidewalk pay the same fee.</strong> Council has said it is &ldquo;very common for bays and crescents, et cetera, not to have sidewalks in them&rdquo; (<a href="https://www.youtube.com/watch?v=tfWM0QFa9YQ&t=1053s">December 2025</a>). The fee by-laws make no exception for those homes and don&rsquo;t say where their sidewalk fees go.</li>
   <li><strong>The yearly accounting is hard to follow.</strong> Council approves a schedule of reserve transfers each spring, but it is filed as an attachment to a meeting package. The 2022 schedule isn&rsquo;t online, and the 2020 page listing spending is missing from the City&rsquo;s copy of the minutes. The audited statements show &ldquo;capital development&rdquo; deferred revenue going from $2,993,716 to $0 in 2024 with no explanation.</li>
 </ol>
 </section>
 
-<section>
-<h2>A separate question: is the fee big enough?</h2>
-<p>The sections above ask whether the levy is spent. This one asks something different: if the City builds sidewalks in new neighbourhoods, how much of the cost does the fee cover, and how much is left for the City to fund?</p>
-<p>Sidewalks in new neighbourhoods are a <strong>shared responsibility</strong>. The by-law says development fees pay &ldquo;a portion of the cost&rdquo;, and the Active Transportation Plan says the City carries its share &ldquo;in the long-term capital plan as future projects&rdquo; (<a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=15">p. 9</a>). The developer&rsquo;s share is set in the by-law to the dollar; the City&rsquo;s share isn&rsquo;t set anywhere we found (see &ldquo;Gaps in the process&rdquo;). Here is how the numbers work for one typical new lot.</p>
+<section id="fee">
+<h2>Can the fee carry its share?</h2>
+<p>A related question: when the City does build, how much of the cost does the fee cover, and how much is left for the City to fund?</p>
+<p>Sidewalks in new neighbourhoods are a <strong>shared responsibility</strong>. The by-law says development fees pay &ldquo;a portion of the cost&rdquo;, and the Active Transportation Plan says the City carries its share &ldquo;in the long-term capital plan as future projects&rdquo; (<a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=15">p. 9</a>). The developer&rsquo;s share is set in the by-law to the dollar; the City&rsquo;s share isn&rsquo;t set anywhere we found (see Check 3). Here is how the numbers work for one typical new lot.</p>
 <ol class="worked">
   <li><strong>A typical new single-family lot is 12 m wide</strong> along the street (the median of the City&rsquo;s own frontage figures).</li>
   <li><strong>Its sidewalk fee is $1,864</strong> (2025), which buys about <strong>3.8 m</strong> of sidewalk at the City&rsquo;s estimate of $485 a metre.</li>
@@ -362,22 +383,7 @@
 <text x="644.0" y="394" class="d-lbl"><tspan class="d-city-t">City&rsquo;s share 16.3 m</tspan></text>
 <text x="644.0" y="416" class="d-lbl">Fees cover 32%</text></svg>
 <p class="note-line">Drawn to scale: two 12 m lots facing each other. Blue is what their two sidewalk fees pay for (7.7 m); red is the rest of the sidewalk the City would have to fund.</p>
-<h3>Where the arrangement breaks down</h3>
-<div class="flow" role="img" aria-label="How sidewalks in new neighbourhoods are paid for, and where the gaps are">
-  <div class="flow-col">
-    <div class="flow-box levy-box"><strong>New homes pay the sidewalk fee</strong><br>$1,864 per single-family home (2025)</div>
-    <div class="flow-arrow">&darr;</div>
-    <div class="flow-box"><strong>Pooled Capital Development Reserve</strong><br>also pays for other growth projects</div>
-    <div class="flow-gap">Gap: no published sidewalk balance. In the years with figures, about $161,960 collected by 2025 hasn&rsquo;t been spent on sidewalks or pathways.</div>
-  </div>
-  <div class="flow-col">
-    <div class="flow-box city-box"><strong>The City&rsquo;s share</strong><br>&ldquo;in the long-term capital plan as future projects&rdquo; (<a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=15">Active Transportation Plan, p. 9</a>)</div>
-    <div class="flow-arrow">&darr;</div>
-    <div class="flow-box"><strong>Sidewalk built</strong><br>after about 80% of homes are up</div>
-    <div class="flow-gap">Gap: no published list of which streets, when, or how much. At the pace so far, a sidewalk on one side of every new street would take about 35 years.</div>
-  </div>
-</div>
-<h3>Across all the new lots</h3>
+<details class="more"><summary>Across all the new lots, and if every new street got a sidewalk on one side</summary>
 <p>The same comparison across every lot in the levy-era subdivisions, for every $1 of sidewalk levy:</p>
 <table class="levy">
 <tr><th class="wide">Per $1 of levy</th><th class=n>Typical lot (12 m)</th><th class=n>All 1,300 lots</th></tr>
@@ -402,10 +408,24 @@
 <p><strong>At the pace so far:</strong> in the 10 years with figures, the levy&rsquo;s reserve ($814,044) and federal gas tax ($373,790) put about $118,783 a year into sidewalks, roughly 245 m a year at today&rsquo;s cost. At that pace the one-side gap would take about 35 years to close. The 2022 sidewalks and sidewalks built inside larger road projects aren&rsquo;t in those totals, so the real pace may be somewhat faster.</p>
 <p><strong>For scale:</strong> the one-side gap, about 8,588 m or $4.2 million, is about 3 times the plan&rsquo;s entire list of priority sidewalk extensions (3,280 m, $1.59 million, <a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=39">Table 7</a>), and those priority extensions are mostly outside these new subdivisions. The levy itself collected about the same amount, $1.59 million, from 2014 to 2025.</p>
 <p class="note-line">This is an upper estimate. Not every local street is meant to get a sidewalk: the City&rsquo;s standard calls for one or both sides on local streets that meet its warrants, which aren&rsquo;t published, and council has said crescents and bays often get none. Collector streets are meant to have both sides, which this estimate doesn&rsquo;t add. Both sidewalk maps miss some sidewalks, so &ldquo;already mapped&rdquo; is a minimum. The 2022 figures aren&rsquo;t included.</p>
+</details>
 </section>
 
 <section>
-<h2>What this does not show</h2>
+<h2>Questions the City can answer</h2>
+<ol>
+  <li>How much of the Capital Development Reserve Fund is sidewalk fee money today, and will the City publish that balance every year, as Brandon does for its development charges?</li>
+  <li>Which streets are the collected sidewalk fees committed to, and when?</li>
+  <li>What share of a new neighbourhood&rsquo;s sidewalks does the City plan to pay, and from which budget?</li>
+  <li>How were the 2022 sidewalks on Brandt Street, McKenzie Avenue and Wyndham Estates paid for? May residents see the 2022 reserve transfer schedule, and the 2020 page listing spending from the reserve?</li>
+  <li>What are the warrants that decide whether a local street gets a sidewalk on one side or both, and how are they measured?</li>
+  <li>Do new crescents and bays that won&rsquo;t get sidewalks still pay the sidewalk fee, and if so, which sidewalks does that money go to?</li>
+  <li>&ldquo;Capital development&rdquo; deferred revenue went from $2,993,716 to $0 in 2024. Was it spent, and on what, or was it reclassified?</li>
+  <li>Has council considered requiring developers to build sidewalks, as most prairie cities do?</li>
+</ol>
+</section>
+
+<details class="more"><summary>What this report does not show</summary>
 <ul>
   <li><strong>2020 spending.</strong> The page listing that year&rsquo;s spending from the reserve is missing from the City&rsquo;s copy of the minutes, so 2020&rsquo;s collections ($118,644) are left out of the balance.</li>
   <li><strong>2022.</strong> The year&rsquo;s reserve schedule was attached to the May 16, 2023 minutes and isn&rsquo;t online. Sidewalks were built that year; how they were paid for is not in the records found.</li>
@@ -413,22 +433,9 @@
   <li><strong>Metres are estimates.</strong> Dollars are converted at one average rate. The photos confirm that projects where money was spent were built, but don&rsquo;t measure length. Sixteen streets were checked, not every street. Features marked &ldquo;to confirm&rdquo; should be checked on the ground.</li>
   <li><strong>Permits are partial.</strong> New-home permit counts come from the monthly lists attached to council minutes, and only some months are attached.</li>
 </ul>
-</section>
+</details>
 
-<section>
-<h2>Questions the City can answer</h2>
-<ol>
-  <li>Is the sidewalk portion of the fee tracked as its own balance in the Capital Development Reserve Fund? What is it today?</li>
-  <li>Which streets are the collected sidewalk fees committed to, and when?</li>
-  <li>&ldquo;Capital development&rdquo; deferred revenue went from $2,993,716 to $0 in 2024. Was it spent, and on what, or was it reclassified?</li>
-  <li>How were the 2022 sidewalks on Brandt Street, McKenzie Avenue and Wyndham Estates paid for? May residents see the 2022 reserve transfer schedule, and the 2020 page listing spending from the reserve?</li>
-  <li>Which streets in new neighbourhoods are collector streets, and what are the warrants that decide whether a local street gets a sidewalk on one side or both?</li>
-  <li>Do new crescents and bays that won&rsquo;t get sidewalks still pay the sidewalk fee, and if so, which sidewalks does that money go to?</li>
-</ol>
-</section>
-
-<section>
-<h2>Method: how each number was produced</h2>
+<details class="more"><summary>Method: how each number was produced</summary>
 <ol class="method">
 <li><strong>Collected, budgeted and spent.</strong> Every spring council approves a schedule of the past year&rsquo;s reserve transfers. From each schedule, 2014 to 2025, we took the &ldquo;Capital Development Sidewalk Fees&rdquo; line (collected) and every line naming a sidewalk or the Neighbourhood Sidewalk Program under &ldquo;From Capital Development Reserve&rdquo; (budgeted and spent) or &ldquo;From Gas Tax Reserve&rdquo; (federal money, shown separately). Regional pathways paid from the same reserve (Keating Drain Pathway, 2015; Clearspring Greens Pathway, 2021) are counted separately, because the by-laws group &ldquo;sidewalks and regional pathways&rdquo; as one use. The schedules have two amount columns, &ldquo;Estimated in Financial Plan&rdquo; and &ldquo;Actual&rdquo;. Which column an amount is in was read from its position on the page, the Estimated column is counted as budgeted and the Actual column as spent. Not found: the 2022 schedule, and the 2020 page listing reserve spending. Balances count only the years where both collected and spent are known, so 2020&rsquo;s collections are left out rather than counted as unspent.</li>
 <li><strong>Dollars to metres.</strong> The City&rsquo;s Active Transportation Plan (2025) estimates its proposed sidewalks at $1,590,000 for 3,280 m, about $485 a metre including 20% contingency and 15% engineering. The same rate converts both collected and spent, so the two can be compared. It is a conversion, not a measurement: earlier dollars bought more sidewalk.</li>
@@ -440,7 +447,7 @@
 <li><strong>Help from AI.</strong> The records were read, and the photos compared, with the help of an AI assistant; the figures were checked against the source pages linked here.</li>
 </ol>
 <p>The data behind each step is published with this page: <a href="data/sidewalk-levy-data.xlsx">sidewalk-levy-data.xlsx</a> (all of it, with formulas), <a href="data/levy_by_year.csv">levy_by_year.csv</a>, <a href="data/developments.csv">developments.csv</a>, <a href="data/levy_lots.csv">levy_lots.csv</a>, <a href="data/streets_checked.csv">streets_checked.csv</a> (coordinates, photo dates and findings), <a href="data/sidewalk_measurements.csv">sidewalk_measurements.csv</a>. Each year in the money table links to its source page.</p>
-</section>
+</details>
 
 <details><summary>Sources</summary><div>
 <ul class="sources">
