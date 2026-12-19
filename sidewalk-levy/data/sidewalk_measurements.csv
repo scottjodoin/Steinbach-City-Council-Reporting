@@ -1,5 +1,5 @@
-project,year,spent,metres_expected_at_485,metres_in_photo_minimum,metres_whole_street_side,cost_per_metre_low,cost_per_metre_high
-"Clearwater Avenue, north side",2017,100498,207,251,518,194,400
-"Lyndhurst Gate, south side",2018,25000,52,201,217,115,124
-"Brighton Lane, west side",2018,45000,93,187,491,92,241
-Parkhill Crescent walkway,2018,90000,186,168,168,536,536
+project,year,spent,from_levy_reserve,metres_expected_at_485,metres_in_photo_minimum,metres_whole_street_side,cost_per_metre_low,cost_per_metre_high
+"Clearwater Avenue, north side",2017,100498,100498,207,251,518,194,400
+"Lyndhurst Gate, south side",2018,25000,0,52,201,217,115,124
+"Brighton Lane, west side",2018,45000,20000,93,187,491,92,241
+Parkhill Crescent walkway,2018,90000,90000,186,168,168,536,536

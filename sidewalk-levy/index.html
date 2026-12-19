@@ -21,7 +21,7 @@
   .progress { margin: 0.8rem 0 1rem; }
   .prog-row { margin: 0.7rem 0 0.9rem; break-inside: avoid; }
   .prog-label { margin: 0 0 0.25rem; }
-  .prog-note { color: var(--muted, #555); font-size: 0.85em; }
+  .prog-note { color: var(--muted, #555); font-size: 0.85em; margin: 0.15rem 0 0; }
   .prog-bar { display: flex; align-items: center; gap: 0.6rem; margin: 3px 0; }
   .prog-track { flex: 0 0 55%; display: flex; gap: 2px; height: 14px; background: color-mix(in srgb, var(--rule, #ddd) 55%, transparent); border-radius: 4px; overflow: hidden; }
   .prog-fill { height: 100%; }
@@ -33,6 +33,15 @@
   .s1 { background: var(--s1); } .s2 { background: var(--s2); } .s3 { background: var(--s3); }
   .built { background: var(--good-fg, #1f6b35); }
   @media (max-width: 560px) { .prog-bar { flex-direction: column; align-items: stretch; gap: 2px; } .prog-track { flex-basis: auto; } }
+
+  .terms-box { background: var(--surface, #fafafa); border: 1px solid var(--rule, #ddd); border-radius: 8px; padding: 0.7rem 0.9rem; margin: 0.8rem 0 1rem; }
+  .terms-box p { margin: 0.2rem 0 0.5rem; }
+  .terms-box .example { font-size: 0.92em; color: var(--muted, #555); margin-bottom: 0.1rem; }
+  dl.terms { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.8rem; margin: 0.5rem 0 1rem; font-size: 0.92em; }
+  dl.terms dt { font-weight: 700; }
+  dl.terms dd { margin: 0; }
+  .note-line { font-size: 0.85em; color: var(--muted, #555); margin: 0.3rem 0 0.8rem; }
+  table.levy small { color: var(--muted, #555); font-size: 0.82em; }
 
   .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin:1rem 0; }
   .tile { background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:.6rem .8rem; }
@@ -90,91 +99,107 @@
 <section class="callout">
   <h2>Short answer</h2>
   <ul>
-    <li><strong>2014 to 2018: yes, and more.</strong> The levy brought in $482,333 and the City spent $927,835 on sidewalks from its reserves.</li>
-    <li><strong>2019 to 2024: far less was spent than came in.</strong> Not counting 2022, the levy brought in $886,185, enough for about 1,827 m of sidewalk, while the City&rsquo;s year-end reserve reports record $60,000 of sidewalk spending, about 124 m. Sidewalk projects budgeted in 2021, 2023 and 2024 show no spending.</li>
-    <li><strong>2022 is the missing piece.</strong> That year&rsquo;s reserve report isn&rsquo;t available, but council&rsquo;s <a href="https://www.youtube.com/watch?v=fLFkD0iJU78&t=3665s">2022 capital works contract</a> included sidewalks on Brandt Street, McKenzie Avenue and part of Wyndham Estates. Spending resumed in 2025 ($260,000).</li>
+    <li><strong>2014 to 2018: yes, and more.</strong> $482,333 was collected and $629,044 was spent on sidewalks from the levy&rsquo;s reserve.</li>
+    <li><strong>2019 to 2024: far less was spent than collected.</strong> Not counting 2022, $886,185 was collected, enough for about 1,827 m of sidewalk, while the City&rsquo;s year-end reserve reports show no sidewalk spending from the levy&rsquo;s reserve (the 2020 page is missing). Sidewalk projects budgeted in 2021, 2023 and 2024 show no spending.</li>
+    <li><strong>2022 is the missing piece.</strong> That year&rsquo;s reserve report isn&rsquo;t available, but council&rsquo;s <a href="https://www.youtube.com/watch?v=fLFkD0iJU78&t=3665s">2022 capital works contract</a> included sidewalks on Brandt Street, McKenzie Avenue and part of Wyndham Estates. Spending from the levy&rsquo;s reserve resumed in 2025 ($185,000).</li>
     <li><strong>What the photos show.</strong> Every street the records say got sidewalk money and that we photographed has a new sidewalk. Four of six new streets where homes paid the fee had no sidewalk in June 2025.</li>
+    <li><strong>Not counted:</strong> about $433,790 of sidewalks paid with federal gas tax money, which is not the levy.</li>
     <li><strong>The by-laws allow it.</strong> The sidewalk fee goes into a pooled reserve that may be spent on a list of growth projects, sidewalks among them. Nothing here shows wrongdoing. The question is whether the fee does what council was told it would.</li>
   </ul>
 </section>
 
+<div class="terms-box"><p><strong>Four words used throughout.</strong> Think of the levy&rsquo;s reserve as a savings jar that new homes pay into. Money goes in when it is <em>collected</em>; each year the City plans how much to take out for sidewalks (<em>budgeted</em>); then it takes some out (<em>spent</em>); and you can see the result on the street (<em>built</em>). A sidewalk can be budgeted and never spent, and money can be collected and never budgeted.</p>
+<dl class="terms">
+<dt>Collected</dt><dd>Sidewalk fees paid by new homes into the levy&rsquo;s reserve (the Capital Development Reserve).</dd>
+<dt>Budgeted</dt><dd>What the City&rsquo;s financial plan set aside that year for sidewalks from that reserve.</dd>
+<dt>Spent</dt><dd>What actually came out of that reserve for sidewalks.</dd>
+<dt>Built</dt><dd>New sidewalk that shows up in the before-and-after photos.</dd>
+</dl>
+<p class="example">Example, 2021: new homes paid $223,890 into the jar (<em>collected</em>). The City planned $100,000 for a Brandt Street sidewalk (<em>budgeted</em>). Nothing came out of the jar for sidewalks that year (<em>spent</em>: $0). That block of Brandt Street was <em>built</em> the next year, in the 2022 program, and how it was paid for isn&rsquo;t in the records found.</p></div>
+
 <div class="tiles">
-  <div class="tile"><b>3,278 m</b><span>of sidewalk paid for by the levy, 2014&ndash;2025 ($1,589,648, 11 years found)</span></div>
-  <div class="tile"><b>1,678 m</b><span>funded from the reserve the levy goes into ($814,044)</span></div>
-  <div class="tile"><b>894 m</b><span>funded from federal gas tax money instead ($433,790)</span></div>
+  <div class="tile"><b>3,278 m</b><span>worth of sidewalk fees collected, 2014&ndash;2025 ($1,589,648, 11 years found)</span></div>
+  <div class="tile"><b>1,678 m</b><span>worth spent on sidewalks from the levy&rsquo;s reserve ($814,044, 51%)</span></div>
+  <div class="tile"><b>1,599 m</b><span>worth collected but not yet spent on sidewalks ($775,604; 2022 not included)</span></div>
 </div>
 
 <section>
 <h2>Conclusion: is the City keeping up?</h2>
-<p><strong>The sidewalk money that was spent bought the sidewalk it should have. But since 2019 the City has not kept up with what the levy brings in: far less has been spent than collected.</strong></p>
+<p><strong>Since 2019 the City has not kept up: far less of the sidewalk levy has been spent on sidewalks than has been collected. Where levy money was spent on sidewalks, the sidewalks were built.</strong></p>
 <ul>
-  <li><strong>The money that was spent became sidewalk.</strong> At the City&rsquo;s own estimate of $485 a metre, the $260,498 spent on the four funded projects we photographed should buy about 537 m. At least 807 m of new sidewalk was measured on those streets, and up to 1,394 m. So the money bought at least as much sidewalk as expected, not less. Three of the four show more sidewalk than their spending would buy at that rate, and the Parkhill walkway slightly less (168 m measured against 186 m). The $485 rate is in 2025 dollars and includes contingency and engineering, and these projects were built in 2017 and 2018, so more metres per dollar is what you would expect; on Lyndhurst Gate and Brighton Lane the margin is large enough that other money may also have contributed.</li>
-  <li><strong>From 2014 to 2018 the City kept up</strong>, spending more on sidewalks than the levy collected.</li>
-  <li><strong>From 2019 to 2024 it did not.</strong> Not counting 2022, the levy collected $886,185, enough for about 1,830 m at today&rsquo;s cost, and the reserve reports show $60,000 of sidewalk spending, about 120 m. Sidewalk projects budgeted in 2021, 2023 and 2024 show no spending, and four of six new streets checked, where homes paid the fee, still had no sidewalk in June 2025.</li>
-  <li><strong>Over all the years found (2014&ndash;2025)</strong>, sidewalk spending from the levy&rsquo;s reserve equals about half of what the levy collected. The difference, about $775,604 or roughly 1,599 m at today&rsquo;s cost, has either paid for other growth projects, as the by-law allows, or is still in the reserve. The records don&rsquo;t say which.</li>
-  <li><strong>What could narrow the gap:</strong> the 2022 sidewalks on Brandt Street, McKenzie Avenue and Wyndham Estates, and the 2026 program&rsquo;s 385 m in Wyndham Estates and Winston Place (outside the years counted). Their cost to the levy&rsquo;s reserve isn&rsquo;t in the records found, so how much they narrow the gap is unknown.</li>
+  <li><strong>2014 to 2018: kept up.</strong> Sidewalk spending from the levy&rsquo;s reserve was $629,044, against $482,333 collected (130%).</li>
+  <li><strong>2019 to 2024: did not keep up.</strong> Not counting 2022, $886,185 was collected, enough for about 1,830 m at the City&rsquo;s current cost, and the reserve reports show nothing spent on sidewalks from the levy&rsquo;s reserve (the 2020 page is missing). Sidewalk projects budgeted from the reserve in 2021, 2023 and 2024 show no spending, and four of six new streets checked, where homes paid the fee, still had no sidewalk in June 2025.</li>
+  <li><strong>2025: partly.</strong> $185,000 spent from the levy&rsquo;s reserve, against $221,130 collected (84%).</li>
+  <li><strong>All years found, 2014&ndash;2025:</strong> sidewalk spending from the levy&rsquo;s reserve equals about half (51%) of what the levy collected. The difference, about $775,604 or roughly 1,599 m at the City&rsquo;s current cost, has either paid for other growth projects, as the by-law allows, or is still in the reserve. The records don&rsquo;t say which.</li>
+  <li><strong>Money that was spent became sidewalk (built).</strong> Of the four projects photographed where sidewalk money was spent, three were paid wholly or partly from the levy&rsquo;s reserve ($210,498), and all four show new sidewalk. Measured against the City&rsquo;s estimate of $485 a metre, the four projects together ($260,498 including gas tax) should buy about 537 m; at least 807 m was measured (up to 1,394 m). The rate is in 2025 dollars and these were built in 2017&ndash;2018, so more metres per dollar is expected.</li>
+  <li><strong>Federal gas tax money is not counted</strong> as levy spending: about $433,790 of sidewalks found were paid that way.</li>
+  <li><strong>What could change this:</strong> the 2022 sidewalks on Brandt Street, McKenzie Avenue and Wyndham Estates, whose funding isn&rsquo;t in the records found. If the levy&rsquo;s reserve paid for them, the 2019&ndash;2024 figure rises by that amount, which is unknown.</li>
 </ul>
 </section>
 
 <section>
-<h2>Paid in, spent and built</h2>
-<p>Sidewalk fees paid into the reserve, compared with what was spent on sidewalks, on one scale. Metres are dollars converted at about $485 a metre (see section 2).</p>
-<div class="progress"><p class="prog-legend"><span class="sw s1"></span>Paid in (sidewalk fees put in the reserve)<span class="sw s2"></span>Spent from the levy&rsquo;s reserve<span class="sw s3"></span>Spent from gas tax<span class="sw built"></span>Spending confirmed built in photos</p>
+<h2>Collected, spent and built</h2>
+<p>Sidewalk fees collected, compared with what was spent on sidewalks, on one scale. Metres are dollars converted at about $485 a metre (see section 2).</p>
+<div class="progress"><p class="prog-legend"><span class="sw s1"></span>Collected<span class="sw s2"></span>Spent (from the levy&rsquo;s reserve)<span class="sw built"></span>Spent, and seen built in the photos</p>
 <div class="prog-row">
-  <p class="prog-label"><strong>2014–2018</strong>: sidewalk spending from the levy&rsquo;s reserve was <strong>130%</strong> of the fees paid in; with gas tax, 192%</p>
-  <div class="prog-bar" role="img" aria-label="2014–2018: paid in $482,333 (about 995 m); spent $927,835 (about 1,913 m)">
+  <p class="prog-label"><strong>2014–2018</strong>: sidewalk spending from the levy&rsquo;s reserve was <strong>130%</strong> of the sidewalk fees collected</p>
+  <div class="prog-bar" role="img" aria-label="2014–2018: sidewalk fees collected $482,333, about 995 m">
     <div class="prog-track"><div class="prog-fill s1" style="width:30.34%"></div></div>
-    <span class="prog-text">Paid in $482,333 &middot; 995 m</span>
+    <span class="prog-text">Collected $482,333 &middot; 995 m</span>
   </div>
-  <div class="prog-bar">
-    <div class="prog-track"><div class="prog-fill s2" style="width:39.57%"></div><div class="prog-fill s3" style="width:18.80%"></div></div>
-    <span class="prog-text">Spent $927,835 &middot; 1,913 m (levy reserve $629,044, gas tax $298,790)</span>
+  <div class="prog-bar" role="img" aria-label="2014–2018: spent on sidewalks from the levy's reserve $629,044, about 1,297 m">
+    <div class="prog-track"><div class="prog-fill s2" style="width:39.57%"></div></div>
+    <span class="prog-text">Spent $629,044 &middot; 1,297 m</span>
   </div>
+  <p class="prog-note">Not counted: $298,790 of sidewalks paid from federal gas tax money in these years.</p>
 </div>
 <div class="prog-row">
-  <p class="prog-label"><strong>2019–2024 (not counting 2022)</strong>: sidewalk spending from the levy&rsquo;s reserve was <strong>0%</strong> of the fees paid in; with gas tax, 7% <span class="prog-note">(2020 reserve page missing; budgeted projects in 2021, 2023 and 2024 show no spending)</span></p>
-  <div class="prog-bar" role="img" aria-label="2019–2024 (not counting 2022): paid in $886,185 (about 1,827 m); spent $60,000 (about 124 m)">
+  <p class="prog-label"><strong>2019–2024 (not counting 2022)</strong>: sidewalk spending from the levy&rsquo;s reserve was <strong>0%</strong> of the sidewalk fees collected <span class="prog-note">(2020 reserve page missing; budgeted projects in 2021, 2023 and 2024 show no spending)</span></p>
+  <div class="prog-bar" role="img" aria-label="2019–2024 (not counting 2022): sidewalk fees collected $886,185, about 1,827 m">
     <div class="prog-track"><div class="prog-fill s1" style="width:55.75%"></div></div>
-    <span class="prog-text">Paid in $886,185 &middot; 1,827 m</span>
+    <span class="prog-text">Collected $886,185 &middot; 1,827 m</span>
   </div>
-  <div class="prog-bar">
-    <div class="prog-track"><div class="prog-fill s2" style="width:0.00%"></div><div class="prog-fill s3" style="width:3.77%"></div></div>
-    <span class="prog-text">Spent $60,000 &middot; 124 m (gas tax only)</span>
+  <div class="prog-bar" role="img" aria-label="2019–2024 (not counting 2022): spent on sidewalks from the levy's reserve $0, about 0 m">
+    <div class="prog-track"><div class="prog-fill s2" style="width:0.00%"></div></div>
+    <span class="prog-text">Spent $0 &middot; 0 m</span>
   </div>
+  <p class="prog-note">Not counted: $60,000 of sidewalks paid from federal gas tax money in these years.</p>
 </div>
 <div class="prog-row">
-  <p class="prog-label"><strong>2025</strong>: sidewalk spending from the levy&rsquo;s reserve was <strong>84%</strong> of the fees paid in; with gas tax, 118%</p>
-  <div class="prog-bar" role="img" aria-label="2025: paid in $221,130 (about 456 m); spent $260,000 (about 536 m)">
+  <p class="prog-label"><strong>2025</strong>: sidewalk spending from the levy&rsquo;s reserve was <strong>84%</strong> of the sidewalk fees collected</p>
+  <div class="prog-bar" role="img" aria-label="2025: sidewalk fees collected $221,130, about 456 m">
     <div class="prog-track"><div class="prog-fill s1" style="width:13.91%"></div></div>
-    <span class="prog-text">Paid in $221,130 &middot; 456 m</span>
+    <span class="prog-text">Collected $221,130 &middot; 456 m</span>
   </div>
-  <div class="prog-bar">
-    <div class="prog-track"><div class="prog-fill s2" style="width:11.64%"></div><div class="prog-fill s3" style="width:4.72%"></div></div>
-    <span class="prog-text">Spent $260,000 &middot; 536 m (levy reserve $185,000, gas tax $75,000)</span>
+  <div class="prog-bar" role="img" aria-label="2025: spent on sidewalks from the levy's reserve $185,000, about 381 m">
+    <div class="prog-track"><div class="prog-fill s2" style="width:11.64%"></div></div>
+    <span class="prog-text">Spent $185,000 &middot; 381 m</span>
   </div>
+  <p class="prog-note">Not counted: $75,000 of sidewalks paid from federal gas tax money in these years.</p>
 </div>
 <div class="prog-row">
-  <p class="prog-label"><strong>All years found, 2014–2025</strong>: sidewalk spending from the levy&rsquo;s reserve was <strong>51%</strong> of the fees paid in; with gas tax, 78% <span class="prog-note">(2022 not included)</span></p>
-  <div class="prog-bar" role="img" aria-label="All years found, 2014–2025: paid in $1,589,648 (about 3,278 m); spent $1,247,835 (about 2,573 m)">
+  <p class="prog-label"><strong>All years found, 2014–2025</strong>: sidewalk spending from the levy&rsquo;s reserve was <strong>51%</strong> of the sidewalk fees collected <span class="prog-note">(2022 not included)</span></p>
+  <div class="prog-bar" role="img" aria-label="All years found, 2014–2025: sidewalk fees collected $1,589,648, about 3,278 m">
     <div class="prog-track"><div class="prog-fill s1" style="width:100.00%"></div></div>
-    <span class="prog-text">Paid in $1,589,648 &middot; 3,278 m</span>
+    <span class="prog-text">Collected $1,589,648 &middot; 3,278 m</span>
   </div>
-  <div class="prog-bar">
-    <div class="prog-track"><div class="prog-fill s2" style="width:51.21%"></div><div class="prog-fill s3" style="width:27.29%"></div></div>
-    <span class="prog-text">Spent $1,247,835 &middot; 2,573 m (levy reserve $814,044, gas tax $433,790)</span>
+  <div class="prog-bar" role="img" aria-label="All years found, 2014–2025: spent on sidewalks from the levy's reserve $814,044, about 1,678 m">
+    <div class="prog-track"><div class="prog-fill s2" style="width:51.21%"></div></div>
+    <span class="prog-text">Spent $814,044 &middot; 1,678 m</span>
   </div>
+  <p class="prog-note">Not counted: $433,790 of sidewalks paid from federal gas tax money in these years.</p>
 </div>
 <div class="prog-row">
-  <p class="prog-label"><strong>Built, confirmed in the photos</strong>: 4 of the 4 funded projects photographed show a new sidewalk</p>
-  <div class="prog-bar" role="img" aria-label="Spending confirmed built in photos: $260,498 of $1,247,835">
-    <div class="prog-track"><div class="prog-fill built" style="width:16.39%"></div></div>
-    <span class="prog-text">$260,498 spent on 4 projects &middot; at least 807 m of new sidewalk measured</span>
+  <p class="prog-label"><strong>Built</strong>: every project photographed where money was spent shows a new sidewalk</p>
+  <div class="prog-bar" role="img" aria-label="Levy reserve spending confirmed built in photos: $210,498">
+    <div class="prog-track"><div class="prog-fill built" style="width:13.24%"></div></div>
+    <span class="prog-text">$210,498 spent on 3 projects, all seen built</span>
   </div>
 </div>
 </div>
 <h3>Metres built, measured</h3>
-<p>For the four funded projects the photos confirm, the new sidewalk was measured along the City&rsquo;s sidewalk map and OpenStreetMap, on the side where the photos show it appear: first inside the photographed area, then along the whole side of the street; the true length is between the two. &ldquo;Should buy&rdquo; divides the spending by the City&rsquo;s estimate of $485 a metre.</p>
-<div class="tablewrap"><table class=levy><tr><th>Funded project</th><th class=n>Spent</th><th class=n>Should buy at $485/m</th><th class=n>Measured in the photo (minimum)</th><th class=n>Measured, whole side (maximum)</th><th>Built vs expected</th></tr><tr><td>Clearwater Avenue, north side (2017)</td><td class=n>$100,498</td><td class=n>207 m</td><td class=n>251 m</td><td class=n>518 m</td><td>more than expected</td></tr><tr><td>Lyndhurst Gate, south side (2018)</td><td class=n>$25,000</td><td class=n>52 m</td><td class=n>201 m</td><td class=n>217 m</td><td>more than expected</td></tr><tr><td>Brighton Lane, west side (2018)</td><td class=n>$45,000</td><td class=n>93 m</td><td class=n>187 m</td><td class=n>491 m</td><td>more than expected</td></tr><tr><td>Parkhill Crescent walkway (2018)</td><td class=n>$90,000</td><td class=n>186 m</td><td class=n>168 m</td><td class=n>168 m</td><td>less than expected</td></tr><tr class=tot><td>Total</td><td class=n>$260,498</td><td class=n>537 m</td><td class=n>807 m</td><td class=n>1,394 m</td><td>more than expected</td></tr></table></div>
+<p>For the four projects where money was spent and the photos show a new sidewalk, the new sidewalk was measured along the City&rsquo;s sidewalk map and OpenStreetMap, on the side where the photos show it appear: first inside the photographed area, then along the whole side of the street; the true length is between the two. &ldquo;Should buy&rdquo; divides the spending by the City&rsquo;s estimate of $485 a metre.</p>
+<div class="tablewrap"><table class=levy><tr><th>Project (money spent)</th><th class=n>Spent (all sources)</th><th class=n>From the levy&rsquo;s reserve</th><th class=n>Should buy at $485/m</th><th class=n>Measured in the photo (minimum)</th><th class=n>Measured, whole side (maximum)</th><th>Built vs expected</th></tr><tr><td>Clearwater Avenue, north side (2017)</td><td class=n>$100,498</td><td class=n>$100,498</td><td class=n>207 m</td><td class=n>251 m</td><td class=n>518 m</td><td>more than expected</td></tr><tr><td>Lyndhurst Gate, south side (2018)</td><td class=n>$25,000</td><td class=n>$0</td><td class=n>52 m</td><td class=n>201 m</td><td class=n>217 m</td><td>more than expected</td></tr><tr><td>Brighton Lane, west side (2018)</td><td class=n>$45,000</td><td class=n>$20,000</td><td class=n>93 m</td><td class=n>187 m</td><td class=n>491 m</td><td>more than expected</td></tr><tr><td>Parkhill Crescent walkway (2018)</td><td class=n>$90,000</td><td class=n>$90,000</td><td class=n>186 m</td><td class=n>168 m</td><td class=n>168 m</td><td>less than expected</td></tr><tr class=tot><td>Total</td><td class=n>$260,498</td><td class=n>$210,498</td><td class=n>537 m</td><td class=n>807 m</td><td class=n>1,394 m</td><td>more than expected</td></tr></table></div>
 <p class="meta">The photographed area is about 404 m by 211 m (estimated from Google Earth&rsquo;s 350 m view distance), so the &ldquo;in the photo&rdquo; figure is a minimum. The City&rsquo;s asset records or the tender quantities would give exact lengths.</p>
 </section>
 
@@ -196,10 +221,10 @@
 </section>
 
 <section>
-<h2>2. Metres paid for and metres funded</h2>
+<h2>2. Collected, budgeted and spent, year by year</h2>
 <p>Each spring council approves a schedule of the past year&rsquo;s transfers into and out of the City&rsquo;s reserves. It lists the &ldquo;Capital Development Sidewalk Fees&rdquo; coming in and names each project paid from the reserves. Both are converted to metres at the Active Transportation Plan&rsquo;s sidewalk cost of about <strong>$485 a metre</strong> (<a href="https://media-004-ca.cdn.govstack.com/steinbach-002-ca/media/lyjajx13/active_transportation_plan_2025.pdf#page=39">2025 dollars, including contingency and engineering</a>). Earlier dollars bought more sidewalk, but the same rate is used on both sides, so the comparison holds. Hover over a bar for its amount.</p>
-<p class="chart-legend"><span class="sw" style="background:var(--s1)"></span>Paid for by the sidewalk levy<span class="sw" style="background:var(--s2)"></span>Funded from the levy&rsquo;s reserve<span class="sw" style="background:var(--s3)"></span>Funded from gas tax</p>
-<svg class="levy-chart" viewBox="0 0 760 330" width="100%" role="img" aria-labelledby="chart-t"><title id="chart-t">Metres of sidewalk paid for by the levy and metres funded, by year, 2014 to 2025. The same numbers are in the table below.</title>
+<p class="chart-legend"><span class="sw" style="background:var(--s1)"></span>Collected<span class="sw" style="background:var(--s2)"></span>Spent (from the levy&rsquo;s reserve)</p>
+<svg class="levy-chart" viewBox="0 0 760 330" width="100%" role="img" aria-labelledby="chart-t"><title id="chart-t">Metres of sidewalk collected for and spent on from the levy’s reserve, by year, 2014 to 2025. The same numbers are in the table below.</title>
 <line x1="56" x2="744" y1="284.0" y2="284.0" class="grid"/>
 <text x="48" y="288.0" text-anchor="end" class="ax">0</text>
 <line x1="56" x2="744" y1="224.9" y2="224.9" class="grid"/>
@@ -212,60 +237,51 @@
 <text x="48" y="51.6" text-anchor="end" class="ax">800</text>
 <text x="12" y="151.0" transform="rotate(-90 12 151.0)" text-anchor="middle" class="ax">metres (at $485 a metre)</text>
 <line x1="56" x2="744" y1="284.0" y2="284.0" class="base"/>
-<path class="s1" d="M65.3,284.0 V189.1 Q65.3,185.1 69.3,185.1 H79.7 Q83.7,185.1 83.7,189.1 V284.0 Z"><title>2014: sidewalk fees in $162,258, about 335 m</title></path>
-<path class="s2" d="M85.7,284.0 V170.7 Q85.7,170.7 85.7,170.7 H104.0 Q104.0,170.7 104.0,170.7 V284.0 Z"><title>2014: sidewalks from the levy's reserve $185,900, about 383 m</title></path>
-<path class="s3" d="M85.7,168.7 V144.2 Q85.7,140.2 89.7,140.2 H100.0 Q104.0,140.2 104.0,144.2 V168.7 Z"><title>2014: sidewalks from gas tax $50,000, about 103 m</title></path>
+<path class="s1" d="M65.3,284.0 V189.1 Q65.3,185.1 69.3,185.1 H79.7 Q83.7,185.1 83.7,189.1 V284.0 Z"><title>2014: collected $162,258, about 335 m</title></path>
+<path class="s2" d="M85.7,284.0 V174.7 Q85.7,170.7 89.7,170.7 H100.0 Q104.0,170.7 104.0,174.7 V284.0 Z"><title>2014: spent $185,900, about 383 m</title></path>
 <text x="84.7" y="300" text-anchor="middle" class="ax">2014</text>
-<path class="s1" d="M122.7,284.0 V270.7 Q122.7,266.7 126.7,266.7 H137.0 Q141.0,266.7 141.0,270.7 V284.0 Z"><title>2015: sidewalk fees in $28,394, about 59 m</title></path>
+<path class="s1" d="M122.7,284.0 V270.7 Q122.7,266.7 126.7,266.7 H137.0 Q141.0,266.7 141.0,270.7 V284.0 Z"><title>2015: collected $28,394, about 59 m</title></path>
 <text x="142.0" y="300" text-anchor="middle" class="ax">2015</text>
-<path class="s1" d="M180.0,284.0 V237.6 Q180.0,233.6 184.0,233.6 H194.3 Q198.3,233.6 198.3,237.6 V284.0 Z"><title>2016: sidewalk fees in $82,661, about 170 m</title></path>
-<path class="s2" d="M200.3,284.0 V142.2 Q200.3,142.2 200.3,142.2 H218.7 Q218.7,142.2 218.7,142.2 V284.0 Z"><title>2016: sidewalks from the levy's reserve $232,647, about 480 m</title></path>
-<path class="s3" d="M200.3,140.2 V55.6 Q200.3,51.6 204.3,51.6 H214.7 Q218.7,51.6 218.7,55.6 V140.2 Z"><title>2016: sidewalks from gas tax $148,790, about 307 m</title></path>
+<path class="s1" d="M180.0,284.0 V237.6 Q180.0,233.6 184.0,233.6 H194.3 Q198.3,233.6 198.3,237.6 V284.0 Z"><title>2016: collected $82,661, about 170 m</title></path>
+<path class="s2" d="M200.3,284.0 V146.2 Q200.3,142.2 204.3,142.2 H214.7 Q218.7,142.2 218.7,146.2 V284.0 Z"><title>2016: spent $232,647, about 480 m</title></path>
 <text x="199.3" y="300" text-anchor="middle" class="ax">2016</text>
-<path class="s1" d="M237.3,284.0 V218.8 Q237.3,214.8 241.3,214.8 H251.7 Q255.7,214.8 255.7,218.8 V284.0 Z"><title>2017: sidewalk fees in $113,529, about 234 m</title></path>
-<path class="s2" d="M257.7,284.0 V222.8 Q257.7,222.8 257.7,222.8 H276.0 Q276.0,222.8 276.0,222.8 V284.0 Z"><title>2017: sidewalks from the levy's reserve $100,498, about 207 m</title></path>
-<path class="s3" d="M257.7,220.8 V196.3 Q257.7,192.3 261.7,192.3 H272.0 Q276.0,192.3 276.0,196.3 V220.8 Z"><title>2017: sidewalks from gas tax $50,000, about 103 m</title></path>
+<path class="s1" d="M237.3,284.0 V218.8 Q237.3,214.8 241.3,214.8 H251.7 Q255.7,214.8 255.7,218.8 V284.0 Z"><title>2017: collected $113,529, about 234 m</title></path>
+<path class="s2" d="M257.7,284.0 V226.8 Q257.7,222.8 261.7,222.8 H272.0 Q276.0,222.8 276.0,226.8 V284.0 Z"><title>2017: spent $100,498, about 207 m</title></path>
 <text x="256.7" y="300" text-anchor="middle" class="ax">2017</text>
-<path class="s1" d="M294.7,284.0 V229.8 Q294.7,225.8 298.7,225.8 H309.0 Q313.0,225.8 313.0,229.8 V284.0 Z"><title>2018: sidewalk fees in $95,491, about 197 m</title></path>
-<path class="s2" d="M315.0,284.0 V217.0 Q315.0,217.0 315.0,217.0 H333.3 Q333.3,217.0 333.3,217.0 V284.0 Z"><title>2018: sidewalks from the levy's reserve $110,000, about 227 m</title></path>
-<path class="s3" d="M315.0,215.0 V190.5 Q315.0,186.5 319.0,186.5 H329.3 Q333.3,186.5 333.3,190.5 V215.0 Z"><title>2018: sidewalks from gas tax $50,000, about 103 m</title></path>
+<path class="s1" d="M294.7,284.0 V229.8 Q294.7,225.8 298.7,225.8 H309.0 Q313.0,225.8 313.0,229.8 V284.0 Z"><title>2018: collected $95,491, about 197 m</title></path>
+<path class="s2" d="M315.0,284.0 V221.0 Q315.0,217.0 319.0,217.0 H329.3 Q333.3,217.0 333.3,221.0 V284.0 Z"><title>2018: spent $110,000, about 227 m</title></path>
 <text x="314.0" y="300" text-anchor="middle" class="ax">2018</text>
-<path class="s1" d="M352.0,284.0 V198.2 Q352.0,194.2 356.0,194.2 H366.3 Q370.3,194.2 370.3,198.2 V284.0 Z"><title>2019: sidewalk fees in $147,324, about 304 m</title></path>
+<path class="s1" d="M352.0,284.0 V198.2 Q352.0,194.2 356.0,194.2 H366.3 Q370.3,194.2 370.3,198.2 V284.0 Z"><title>2019: collected $147,324, about 304 m</title></path>
 <text x="371.3" y="300" text-anchor="middle" class="ax">2019</text>
-<path class="s1" d="M409.3,284.0 V215.7 Q409.3,211.7 413.3,211.7 H423.7 Q427.7,211.7 427.7,215.7 V284.0 Z"><title>2020: sidewalk fees in $118,644, about 245 m</title></path>
-<path class="s3" d="M429.7,284.0 V251.4 Q429.7,247.4 433.7,247.4 H444.0 Q448.0,247.4 448.0,251.4 V284.0 Z"><title>2020: sidewalks from gas tax $60,000, about 124 m</title></path>
-<text x="438.8" y="241.4" text-anchor="middle" class="note">?</text>
+<path class="s1" d="M409.3,284.0 V215.7 Q409.3,211.7 413.3,211.7 H423.7 Q427.7,211.7 427.7,215.7 V284.0 Z"><title>2020: collected $118,644, about 245 m</title></path>
+<text x="438.8" y="278.0" text-anchor="middle" class="note">?</text>
 <text x="428.7" y="300" text-anchor="middle" class="ax">2020</text>
-<path class="s1" d="M466.7,284.0 V151.6 Q466.7,147.6 470.7,147.6 H481.0 Q485.0,147.6 485.0,151.6 V284.0 Z"><title>2021: sidewalk fees in $223,890, about 462 m</title></path>
+<path class="s1" d="M466.7,284.0 V151.6 Q466.7,147.6 470.7,147.6 H481.0 Q485.0,147.6 485.0,151.6 V284.0 Z"><title>2021: collected $223,890, about 462 m</title></path>
 <text x="486.0" y="300" text-anchor="middle" class="ax">2021</text>
 <text x="543.3" y="276.0" text-anchor="middle" class="note">not found</text>
 <text x="543.3" y="300" text-anchor="middle" class="ax">2022</text>
-<path class="s1" d="M581.3,284.0 V166.0 Q581.3,162.0 585.3,162.0 H595.7 Q599.7,162.0 599.7,166.0 V284.0 Z"><title>2023: sidewalk fees in $200,272, about 413 m</title></path>
+<path class="s1" d="M581.3,284.0 V166.0 Q581.3,162.0 585.3,162.0 H595.7 Q599.7,162.0 599.7,166.0 V284.0 Z"><title>2023: collected $200,272, about 413 m</title></path>
 <text x="600.7" y="300" text-anchor="middle" class="ax">2023</text>
-<path class="s1" d="M638.7,284.0 V168.5 Q638.7,164.5 642.7,164.5 H653.0 Q657.0,164.5 657.0,168.5 V284.0 Z"><title>2024: sidewalk fees in $196,055, about 404 m</title></path>
+<path class="s1" d="M638.7,284.0 V168.5 Q638.7,164.5 642.7,164.5 H653.0 Q657.0,164.5 657.0,168.5 V284.0 Z"><title>2024: collected $196,055, about 404 m</title></path>
 <text x="658.0" y="300" text-anchor="middle" class="ax">2024</text>
-<path class="s1" d="M696.0,284.0 V153.2 Q696.0,149.2 700.0,149.2 H710.3 Q714.3,149.2 714.3,153.2 V284.0 Z"><title>2025: sidewalk fees in $221,130, about 456 m</title></path>
-<path class="s2" d="M716.3,284.0 V171.3 Q716.3,171.3 716.3,171.3 H734.7 Q734.7,171.3 734.7,171.3 V284.0 Z"><title>2025: sidewalks from the levy's reserve $185,000, about 381 m</title></path>
-<path class="s3" d="M716.3,169.3 V129.6 Q716.3,125.6 720.3,125.6 H730.7 Q734.7,125.6 734.7,129.6 V169.3 Z"><title>2025: sidewalks from gas tax $75,000, about 155 m</title></path>
+<path class="s1" d="M696.0,284.0 V153.2 Q696.0,149.2 700.0,149.2 H710.3 Q714.3,149.2 714.3,153.2 V284.0 Z"><title>2025: collected $221,130, about 456 m</title></path>
+<path class="s2" d="M716.3,284.0 V175.3 Q716.3,171.3 720.3,171.3 H730.7 Q734.7,171.3 734.7,175.3 V284.0 Z"><title>2025: spent $185,000, about 381 m</title></path>
 <text x="715.3" y="300" text-anchor="middle" class="ax">2025</text>
 </svg>
-<div class="tablewrap"><table class="levy">
-<tr><th>Year</th><th class=n>Sidewalk fees in</th><th class=n>&asymp; metres</th><th class=n>From levy reserve</th><th class=n>From gas tax</th><th class=n>&asymp; metres funded</th><th>Note</th></tr>
-<tr><td><a href="sources/reserve-transfers-2014.pdf">2014</a></td><td class=n>$162,258</td><td class=n>335&nbsp;m</td><td class=n>$185,900</td><td class=n>$50,000</td><td class=n>486&nbsp;m</td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2015.pdf">2015</a></td><td class=n>$28,394</td><td class=n>59&nbsp;m</td><td class=n>$0</td><td class=n>$0</td><td class=n>0&nbsp;m</td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2016.pdf">2016</a></td><td class=n>$82,661</td><td class=n>170&nbsp;m</td><td class=n>$232,647</td><td class=n>$148,790</td><td class=n>786&nbsp;m</td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2017.pdf">2017</a></td><td class=n>$113,529</td><td class=n>234&nbsp;m</td><td class=n>$100,498</td><td class=n>$50,000</td><td class=n>310&nbsp;m</td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2018.pdf">2018</a></td><td class=n>$95,491</td><td class=n>197&nbsp;m</td><td class=n>$110,000</td><td class=n>$50,000</td><td class=n>330&nbsp;m</td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2019.pdf">2019</a></td><td class=n>$147,324</td><td class=n>304&nbsp;m</td><td class=n>$0</td><td class=n>$0</td><td class=n>0&nbsp;m</td><td class=note></td></tr>
-<tr><td><a href="sources/reserve-transfers-2020.pdf">2020</a></td><td class=n>$118,644</td><td class=n>245&nbsp;m</td><td class=n>&ndash;</td><td class=n>$60,000</td><td class=n>124&nbsp;m</td><td class=note>reserve page missing from the copy</td></tr>
-<tr><td><a href="sources/reserve-transfers-2021.pdf">2021</a></td><td class=n>$223,890</td><td class=n>462&nbsp;m</td><td class=n>$0</td><td class=n>$0</td><td class=n>0&nbsp;m</td><td class=note>$100,000 budgeted, not spent</td></tr>
-<tr><td>2022</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=note>schedule not found; sidewalks built on Brandt St, McKenzie Ave, Wyndham Estates</td></tr>
-<tr><td><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/6-18-2024_-_minutes.pdf#page=6">2023</a></td><td class=n>$200,272</td><td class=n>413&nbsp;m</td><td class=n>$0</td><td class=n>$0</td><td class=n>0&nbsp;m</td><td class=note>$15,000 budgeted, not spent</td></tr>
-<tr><td><a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=15">2024</a></td><td class=n>$196,055</td><td class=n>404&nbsp;m</td><td class=n>$0</td><td class=n>$0</td><td class=n>0&nbsp;m</td><td class=note>$15,000 budgeted, not spent</td></tr>
-<tr><td><a href="https://events.steinbach.ca/council/Detail/2026-06-16-1930-Regular-Meeting-of-Council/7ffc84e5-c5df-4f02-a649-b4ce0108fbed#page=28">2025</a></td><td class=n>$221,130</td><td class=n>456&nbsp;m</td><td class=n>$185,000</td><td class=n>$75,000</td><td class=n>536&nbsp;m</td><td class=note></td></tr>
-<tr class=tot><td>Total</td><td class=n>$1,589,648</td><td class=n>3,278&nbsp;m</td><td class=n>$814,044</td><td class=n>$433,790</td><td class=n>2,573&nbsp;m</td><td class=note>2022 not included</td></tr>
-</table></div>
-<p class="meta">&ldquo;Funded&rdquo; counts only actual spending; budgeted lines with no actual amount count as zero and are listed in the notes. Each year links to the schedule. Projects named: 2014 and 2016, the Neighbourhood Sidewalk Program; 2017, Clearwater Avenue; 2018, Brighton Lane, Parkhill Crescent and Lyndhurst Gate; 2020, the Neighbourhood Sidewalk Program (gas tax); 2025, Parkland Drive and Park Road West (including drainage).</p>
+<div class="tablewrap"><table class=levy><tr><th>Year</th><th class=n>Collected</th><th class=n>Budgeted</th><th class=n>Spent</th><th class=n>Collected but not yet spent (running total)</th><th>Note</th></tr><tr><td><a href="sources/reserve-transfers-2014.pdf">2014</a></td><td class=n>$162,258<br><small>335 m</small></td><td class=n>$210,000</td><td class=n>$185,900<br><small>383 m</small></td><td class=n>&minus;$23,642<br><small>spent more than collected</small></td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2015.pdf">2015</a></td><td class=n>$28,394<br><small>59 m</small></td><td class=n>$0</td><td class=n>$0<br><small>0 m</small></td><td class=n>$4,752<br><small>10 m</small></td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2016.pdf">2016</a></td><td class=n>$82,661<br><small>170 m</small></td><td class=n>$250,000</td><td class=n>$232,647<br><small>480 m</small></td><td class=n>&minus;$145,234<br><small>spent more than collected</small></td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2017.pdf">2017</a></td><td class=n>$113,529<br><small>234 m</small></td><td class=n>$135,000</td><td class=n>$100,498<br><small>207 m</small></td><td class=n>&minus;$132,202<br><small>spent more than collected</small></td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2018.pdf">2018</a></td><td class=n>$95,491<br><small>197 m</small></td><td class=n>$190,000</td><td class=n>$110,000<br><small>227 m</small></td><td class=n>&minus;$146,711<br><small>spent more than collected</small></td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2019.pdf">2019</a></td><td class=n>$147,324<br><small>304 m</small></td><td class=n>$0</td><td class=n>$0<br><small>0 m</small></td><td class=n>$613<br><small>1 m</small></td><td class=note></td></tr>
+<tr><td><a href="sources/reserve-transfers-2020.pdf">2020</a></td><td class=n>$118,644<br><small>245 m</small></td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>$119,257<br><small>246 m</small></td><td class=note>page listing reserve spending missing from the copy</td></tr>
+<tr><td><a href="sources/reserve-transfers-2021.pdf">2021</a></td><td class=n>$223,890<br><small>462 m</small></td><td class=n>$100,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$343,147<br><small>708 m</small></td><td class=note>Brandt Street budgeted, not spent</td></tr>
+<tr><td>2022</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=n>&ndash;</td><td class=note>schedule not found; sidewalks were built (Brandt St, McKenzie Ave, Wyndham Estates)</td></tr>
+<tr><td><a href="https://web.archive.org/web/20250511201608/https://www.steinbach.ca/site/assets/files/1247/6-18-2024_-_minutes.pdf#page=6">2023</a></td><td class=n>$200,272<br><small>413 m</small></td><td class=n>$15,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$543,419<br><small>1,120 m</small></td><td class=note>Loewen Blvd budgeted, not spent</td></tr>
+<tr><td><a href="https://events.steinbach.ca/council/Detail/2025-06-17-1930-Regular-Meeting-of-Council/3e3dd524-17a9-4042-af26-b4de0129ae85#page=15">2024</a></td><td class=n>$196,055<br><small>404 m</small></td><td class=n>$15,000</td><td class=n>$0<br><small>0 m</small></td><td class=n>$739,474<br><small>1,525 m</small></td><td class=note>Loewen Blvd budgeted, not spent</td></tr>
+<tr><td><a href="https://events.steinbach.ca/council/Detail/2026-06-16-1930-Regular-Meeting-of-Council/7ffc84e5-c5df-4f02-a649-b4ce0108fbed#page=28">2025</a></td><td class=n>$221,130<br><small>456 m</small></td><td class=n>$215,000</td><td class=n>$185,000<br><small>381 m</small></td><td class=n>$775,604<br><small>1,599 m</small></td><td class=note>Loewen Blvd ($30,000) not spent</td></tr>
+<tr class=tot><td>2014&ndash;2025</td><td class=n>$1,589,648<br><small>3,278 m</small></td><td class=n>$1,130,000</td><td class=n>$814,044<br><small>1,678 m</small></td><td class=n>$775,604<br><small>1,599 m</small></td><td class=note>2022 not included</td></tr></table><p class="note-line">Not in this table: sidewalks paid with federal gas tax money, which is not the levy (2014 $50,000; 2016 $148,790; 2017 $50,000; 2018 $50,000; 2020 $60,000; 2025 $75,000; $433,790 in all). Metres (small type) are dollars at the City&rsquo;s estimate of $485 a metre.</p></div>
+<p class="meta">Each year links to its schedule. Budgeted is the schedule&rsquo;s &ldquo;Estimated in Financial Plan&rdquo; column; spent is its &ldquo;Actual&rdquo; column. Projects spent on: 2014 and 2016, the Neighbourhood Sidewalk Program; 2017, Clearwater Avenue; 2018, Brighton Lane and Parkhill Crescent; 2025, Parkland Drive and Park Road West (including drainage).</p>
 </section>
 
 <section class="photos">
@@ -314,7 +330,7 @@
 <ul>
   <li><strong>2022.</strong> The year&rsquo;s reserve schedule was attached to the May 16, 2023 minutes and isn&rsquo;t online. Sidewalks were built that year; how they were paid for is not in the records found.</li>
   <li><strong>Other money.</strong> Sidewalks paid from the general capital budget or local improvement levies, or built by developers, don&rsquo;t appear in the reserve schedules.</li>
-  <li><strong>Metres are estimates.</strong> Dollars are converted at one average rate. The photos confirm that funded projects were built, but don&rsquo;t measure length. Sixteen streets were checked, not every street. Features marked &ldquo;to confirm&rdquo; should be checked on the ground.</li>
+  <li><strong>Metres are estimates.</strong> Dollars are converted at one average rate. The photos confirm that projects where money was spent were built, but don&rsquo;t measure length. Sixteen streets were checked, not every street. Features marked &ldquo;to confirm&rdquo; should be checked on the ground.</li>
   <li><strong>Permits are partial.</strong> New-home permit counts come from the monthly lists attached to council minutes, and only some months are attached.</li>
 </ul>
 </section>
@@ -333,11 +349,11 @@
 <section>
 <h2>7. Method: how each number was produced</h2>
 <ol class="method">
-<li><strong>Money in and out.</strong> Every spring council approves a schedule of the past year&rsquo;s reserve transfers. From each schedule, 2014 to 2025, we took the &ldquo;Capital Development Sidewalk Fees&rdquo; line (money in) and every line naming a sidewalk or the Neighbourhood Sidewalk Program under &ldquo;From Capital Development Reserve&rdquo; or &ldquo;From Gas Tax Reserve&rdquo; (money out). The schedules have two amount columns, &ldquo;Estimated in Financial Plan&rdquo; and &ldquo;Actual&rdquo;. Which column an amount is in was read from its position on the page, and only actual amounts are counted as spent. Not found: the 2022 schedule, and the 2020 page listing reserve spending.</li>
-<li><strong>Dollars to metres.</strong> The City&rsquo;s Active Transportation Plan (2025) estimates its proposed sidewalks at $1,590,000 for 3,280 m, about $485 a metre including 20% contingency and 15% engineering. The same rate converts both money in and money out, so the two can be compared. It is a conversion, not a measurement: earlier dollars bought more sidewalk.</li>
+<li><strong>Collected, budgeted and spent.</strong> Every spring council approves a schedule of the past year&rsquo;s reserve transfers. From each schedule, 2014 to 2025, we took the &ldquo;Capital Development Sidewalk Fees&rdquo; line (collected) and every line naming a sidewalk or the Neighbourhood Sidewalk Program under &ldquo;From Capital Development Reserve&rdquo; (budgeted and spent) or &ldquo;From Gas Tax Reserve&rdquo; (federal money, shown separately). The schedules have two amount columns, &ldquo;Estimated in Financial Plan&rdquo; and &ldquo;Actual&rdquo;. Which column an amount is in was read from its position on the page, the Estimated column is counted as budgeted and the Actual column as spent. Not found: the 2022 schedule, and the 2020 page listing reserve spending.</li>
+<li><strong>Dollars to metres.</strong> The City&rsquo;s Active Transportation Plan (2025) estimates its proposed sidewalks at $1,590,000 for 3,280 m, about $485 a metre including 20% contingency and 15% engineering. The same rate converts both collected and spent, so the two can be compared. It is a conversion, not a measurement: earlier dollars bought more sidewalk.</li>
 <li><strong>Choosing the streets.</strong> A1&ndash;A10 are the streets named in sidewalk lines of the schedules or in the City&rsquo;s 2022 capital works map. B1&ndash;B6 are streets where the monthly building-permit lists attached to council minutes show new homes (matched to the City&rsquo;s parcel map by roll number) and where neither the City&rsquo;s sidewalk map nor OpenStreetMap shows a sidewalk on both sides. The permit lists are partial, and these 16 streets are a sample, not every street.</li>
 <li><strong>Photos.</strong> For each street, Google Earth Pro was sent to the same top-down view (centred on the middle of the street, 350 m eye distance, north up) at the end of a year before and a year after the money or the homes, and the screen was captured. The imagery date on each photo is Google&rsquo;s own, read from Earth Pro&rsquo;s status bar. Whether a sidewalk is present was judged by eye, side by side, and each judgement is listed with its photo dates so anyone can check it against Google Earth&rsquo;s historical imagery at the same coordinates.</li>
-<li><strong>Measuring length.</strong> For the four funded projects the photos confirm, sidewalk was measured along the street centreline from OpenStreetMap, every 2 m: a point counts if the City&rsquo;s public sidewalk map or OpenStreetMap has a sidewalk 3&ndash;20 m away, running parallel, on the side where the photos show the new sidewalk. The &ldquo;in the photo&rdquo; figure counts only points inside the photographed area, about 404 m by 211 m, estimated from the 350 m eye distance assuming a 60&deg; field of view (in the Clearwater Avenue photo this matches the 251 m measured to the bend), so it is a minimum; the &ldquo;whole side&rdquo; figure counts the whole street. Both sidewalk maps are known to miss some sidewalks.</li>
+<li><strong>Measuring length.</strong> For the four projects where money was spent and the photos show a new sidewalk, sidewalk was measured along the street centreline from OpenStreetMap, every 2 m: a point counts if the City&rsquo;s public sidewalk map or OpenStreetMap has a sidewalk 3&ndash;20 m away, running parallel, on the side where the photos show the new sidewalk. The &ldquo;in the photo&rdquo; figure counts only points inside the photographed area, about 404 m by 211 m, estimated from the 350 m eye distance assuming a 60&deg; field of view (in the Clearwater Avenue photo this matches the 251 m measured to the bend), so it is a minimum; the &ldquo;whole side&rdquo; figure counts the whole street. Both sidewalk maps are known to miss some sidewalks.</li>
 <li><strong>Balances.</strong> The reserve balance and deferred revenue come straight from the City&rsquo;s monthly reserve statement and audited financial statements in the June 2025 council package.</li>
 <li><strong>Help from AI.</strong> The records were read, and the photos compared, with the help of an AI assistant; the figures were checked against the source pages linked here.</li>
 </ol>
