@@ -16,15 +16,15 @@ Taxes, budgets, housing, business and the city's long-term plans.
 - [Housing and development: keeping up with growth](https://steinbachcitycouncilreporting.ca/housing-development/): 126 decisions over eleven years: record building, mostly apartments; every contested infill vote; the city's affordable-housing role; who pays for growth; how each council member voted, and how other councils compare. (Meetings Dec 2015 – Nov 2026 · Updated Nov 7, 2026)
 - [Business growth and investment: what has council done?](https://steinbachcitycouncilreporting.ca/business-growth/): 90 decisions over eleven years: industrial land, downtown, rules eased for business, the economic development office tried and dropped, the Chamber's business tax, how each council member voted, and how peers compare. (Meetings Dec 2015 – Dec 2026 · Updated Dec 16, 2026)
 - [New neighbourhoods: do drainage, sidewalks and parks arrive on time?](https://steinbachcitycouncilreporting.ca/new-neighbourhood-services/): 79 decisions over eleven years: development agreements council doesn't see, sidewalks and parks that come later, lot grading and drainage, older and fringe areas, how each council member voted, and what Brandon, Winnipeg and Calgary require. (Meetings Dec 2015 – Dec 2026 · Updated Dec 16, 2026)
-- [Is Steinbach using its sidewalk levy?](https://steinbachcitycouncilreporting.ca/sidewalk-levy/): Every new home pays a sidewalk fee. What it has collected since 2014 against what was spent on sidewalks and pathways, how much should still be available, whether the City is following the spirit of the fee, a map of 16 streets with before-and-after aerial photos, and the questions the City can answer. (City records 2014 – 2025 and Google Earth imagery · Updated Dec 19, 2026)
 
 ## Getting around
 
-Traffic, highways and transit.
+Traffic, highways, transit and sidewalks.
 
 - [Traffic in Steinbach: what can council do, and what has it done?](https://steinbachcitycouncilreporting.ca/traffic-congestion/): 103 decisions over eleven years: traffic counts and cost-shares on the provincial highways, stop-sign and speed requests on city streets, the traffic officer, how each council member voted, and what growing peers do. (Meetings Dec 2015 – Nov 2026 · Updated Nov 7, 2026)
 - [A bypass around Main Street? What council says and what the traffic study shows](https://steinbachcitycouncilreporting.ca/main-street-bypass/): Eleven years in which a bypass never reached the agenda: city streets as informal bypasses, rebuilding the highways through town, what the traffic and truck data show and can't show, and how Yorkton, Portage and Winkler handled their highways. (Meetings Dec 2015 – Dec 2026 · Updated Dec 16, 2026)
 - [Can Steinbach have public transit?](https://steinbachcitycouncilreporting.ca/transit/): Steinbach's only transit serves seniors and people with disabilities. Eleven years of council's record on anything more, how each council member spoke, and how Winkler, Selkirk and other similar-size cities run transit. (Meetings Dec 2015 – Dec 2026 · Updated Dec 16, 2026)
+- [Is Steinbach using its sidewalk levy?](https://steinbachcitycouncilreporting.ca/sidewalk-levy/): Every new home pays a sidewalk fee. What it has collected since 2014 against what was spent on sidewalks and pathways, how much should still be available, whether the City is following the spirit of the fee, a map of 16 streets with before-and-after aerial photos, and the questions the City can answer. (City records 2014 – 2025 and Google Earth imagery · Updated Dec 19, 2026)
 
 ## Safety, health and services
 
@@ -450,7 +450,10 @@ Data downloads behind the reports (CSV, Excel, JSON).
 - [sewer-backups/data/involvement.csv](https://steinbachcitycouncilreporting.ca/sewer-backups/data/involvement.csv)
 - [sewer-backups/data/moments.csv](https://steinbachcitycouncilreporting.ca/sewer-backups/data/moments.csv)
 - [sewer-backups/data/split_votes.csv](https://steinbachcitycouncilreporting.ca/sewer-backups/data/split_votes.csv)
+- [sidewalk-levy/data/developments.csv](https://steinbachcitycouncilreporting.ca/sidewalk-levy/data/developments.csv)
 - [sidewalk-levy/data/levy_by_year.csv](https://steinbachcitycouncilreporting.ca/sidewalk-levy/data/levy_by_year.csv)
+- [sidewalk-levy/data/levy_lots.csv](https://steinbachcitycouncilreporting.ca/sidewalk-levy/data/levy_lots.csv)
+- [sidewalk-levy/data/sidewalk-levy-data.xlsx](https://steinbachcitycouncilreporting.ca/sidewalk-levy/data/sidewalk-levy-data.xlsx)
 - [sidewalk-levy/data/sidewalk_measurements.csv](https://steinbachcitycouncilreporting.ca/sidewalk-levy/data/sidewalk_measurements.csv)
 - [sidewalk-levy/data/streets_checked.csv](https://steinbachcitycouncilreporting.ca/sidewalk-levy/data/streets_checked.csv)
 - [taxes-spending/data/actions.csv](https://steinbachcitycouncilreporting.ca/taxes-spending/data/actions.csv)
