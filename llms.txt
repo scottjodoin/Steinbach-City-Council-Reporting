@@ -26,6 +26,7 @@ Traffic, highways, transit and sidewalks.
 - [Can Steinbach have public transit?](https://steinbachcitycouncilreporting.ca/transit/): Steinbach's only transit serves seniors and people with disabilities. Eleven years of council's record on anything more, how each council member spoke, and how Winkler, Selkirk and other similar-size cities run transit. (Meetings Dec 2015 – Dec 2026 · Updated Dec 16, 2026)
 - [Is Steinbach using its sidewalk levy?](https://steinbachcitycouncilreporting.ca/sidewalk-levy/): In most prairie cities developers build the sidewalks; in Steinbach each new home pays a sidewalk fee and the City builds later. Whether the money goes to sidewalks, whether new neighbourhoods get them, what residents can see, nine municipalities compared, and a map of 23 streets with before-and-after aerial photos. (City records 2014 – 2025 and Google Earth imagery · Updated Dec 19, 2026)
 - [Built out, still waiting: sidewalks on collector streets](https://steinbachcitycouncilreporting.ca/collector-sidewalks/): The City’s own standard calls for sidewalks on both sides of collector streets once most homes are built. We checked every collector street beside the newer subdivisions: none of 12 mostly built stretches had both sides in June 2025, with a map, photos and the City’s plans. (City plans and parcel map, Google Earth imagery June 2025 · Updated Dec 19, 2026)
+- [Walking to school in Steinbach: needs, uses and next steps](https://steinbachcitycouncilreporting.ca/school-walking-routes/): About 2,150 students are expected to walk to Steinbach’s seven public schools. A walking-route model on the division’s catchment maps, the hardest spots checked on photos, how other places plan for it, the 2015 school-safety law, and three avenues for every gap. (Hanover School Division maps, City by-laws, Manitoba law and guidance, Google Earth June 2025 · Updated Dec 19, 2026)
 
 ## Safety, health and services
 
@@ -448,6 +449,7 @@ Data downloads behind the reports (CSV, Excel, JSON).
 - [quality-of-life/data/moments.csv](https://steinbachcitycouncilreporting.ca/quality-of-life/data/moments.csv)
 - [quality-of-life/data/split_votes.csv](https://steinbachcitycouncilreporting.ca/quality-of-life/data/split_votes.csv)
 - [residents-forum-2026-transcript/transcript.json](https://steinbachcitycouncilreporting.ca/residents-forum-2026-transcript/transcript.json)
+- [school-walking-routes/data/pain_points.csv](https://steinbachcitycouncilreporting.ca/school-walking-routes/data/pain_points.csv)
 - [sewer-backups/data/actions.csv](https://steinbachcitycouncilreporting.ca/sewer-backups/data/actions.csv)
 - [sewer-backups/data/involvement.csv](https://steinbachcitycouncilreporting.ca/sewer-backups/data/involvement.csv)
 - [sewer-backups/data/moments.csv](https://steinbachcitycouncilreporting.ca/sewer-backups/data/moments.csv)
