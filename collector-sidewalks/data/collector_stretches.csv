@@ -2,8 +2,8 @@ id,street,between,length_m,levy_era_lots_beside,share_with_homes_pct,lots_create
 K16,Biscayne Drive,"north end, near Clearwater Avenue",95,7,100,2015-2016,0,190,No sidewalk on either side; lawns and driveways run to the curb.,Not on the 2026–2032 sidewalk list.,49.50678,-96.68073
 K30,Chrysler Gate,"east part, to Harmony Lane",265,13,100,2015-2019,0,530,A fully built street with no sidewalk on either side; driveways run straight to the curb.,Not on the 2026–2032 sidewalk list.,49.51382,-96.67552
 K31,Chrysler Gate,from Harmony Lane,265,6,100,2016-2016,0,530,No sidewalk on either side.,Not on the 2026–2032 sidewalk list.,49.51374,-96.67926
-K33,Chrysler Gate,west part,260,11,100,2017-2023,0,520,No sidewalk on either side; new townhouses on the north side.,Not on the 2026–2032 sidewalk list.,49.51324,-96.68606
-K64,Harmony Lane,to Pleasant Drive,235,11,100,2017-2021,0,470,No sidewalk on either side.,Not on the 2026–2032 sidewalk list.,49.51437,-96.67706
+K33,Chrysler Gate,west part,260,11,100,2017-2023,1,260,"A sidewalk on the south side, set back behind a grass strip along the back fences; none on the north side, where the new townhouses are. (Checked: full-resolution photo and the City’s sidewalk map, December 2026.)",Not on the 2026–2032 sidewalk list.,49.51324,-96.68606
+K64,Harmony Lane,to Pleasant Drive,235,11,100,2017-2021,1,235,"A sidewalk on the west side, set back a few metres from the curb; none on the east side. (Checked: full-resolution photo and the City’s sidewalk map, December 2026.)",Not on the 2026–2032 sidewalk list.,49.51437,-96.67706
 K01,Harmony Lane,south part,355,50,90,2015-2025,0,710,No sidewalk on either side; lawns run to the curb.,Not on the 2026–2032 sidewalk list.,49.51176,-96.67575
 K110,McKenzie Avenue,Bush Farm Road to Parkland Drive,305,18,72,2018-2024,0,610,No sidewalk on either side.,Not on the 2026–2032 sidewalk list.,49.51747,-96.71192
 K111,McKenzie Avenue,east of Parkland Drive,305,32,66,2018-2026,1,305,"A sidewalk on the north side (built 2022); none on the south side, where the homes are.",Not on the 2026–2032 sidewalk list.,49.51746,-96.70762
